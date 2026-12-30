@@ -1,0 +1,1181 @@
+{
+  "numTotalTestSuites": 37,
+  "numPassedTestSuites": 37,
+  "numFailedTestSuites": 0,
+  "numPendingTestSuites": 0,
+  "numTotalTests": 98,
+  "numPassedTests": 98,
+  "numFailedTests": 0,
+  "numPendingTests": 0,
+  "numTodoTests": 0,
+  "snapshot": {
+    "added": 0,
+    "failure": false,
+    "filesAdded": 0,
+    "filesRemoved": 0,
+    "filesRemovedList": [],
+    "filesUnmatched": 0,
+    "filesUpdated": 0,
+    "matched": 0,
+    "total": 0,
+    "unchecked": 0,
+    "uncheckedKeysByFile": [],
+    "unmatched": 0,
+    "updated": 0,
+    "didUpdate": false
+  },
+  "startTime": 1798612236794,
+  "success": true,
+  "testResults": [
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["repository (IndexedDB)"],
+          "fullName": "repository (IndexedDB) seeds once, even when two tabs race",
+          "status": "passed",
+          "title": "seeds once, even when two tabs race",
+          "duration": 21.94708300000002,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["repository (IndexedDB)"],
+          "fullName": "repository (IndexedDB) saves edits and resumes them from a fresh connection",
+          "status": "passed",
+          "title": "saves edits and resumes them from a fresh connection",
+          "duration": 10.331166999999994,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["repository (IndexedDB)"],
+          "fullName": "repository (IndexedDB) keeps both edits when two tabs save at the same time",
+          "status": "passed",
+          "title": "keeps both edits when two tabs save at the same time",
+          "duration": 4.774249999999995,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["repository (IndexedDB)"],
+          "fullName": "repository (IndexedDB) refuses to edit, delete or carry forward the wrong things",
+          "status": "passed",
+          "title": "refuses to edit, delete or carry forward the wrong things",
+          "duration": 6.916707999999971,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["repository (IndexedDB)"],
+          "fullName": "repository (IndexedDB) runs the whole sign-off: close gaps, sign, finalize, then carry forward",
+          "status": "passed",
+          "title": "runs the whole sign-off: close gaps, sign, finalize, then carry forward",
+          "duration": 14.657958000000008,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["repository (IndexedDB)"],
+          "fullName": "repository (IndexedDB) drops signatures when a signed draft is edited",
+          "status": "passed",
+          "title": "drops signatures when a signed draft is edited",
+          "duration": 5.094707999999969,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["repository (IndexedDB)"],
+          "fullName": "repository (IndexedDB) removes one signature on request",
+          "status": "passed",
+          "title": "removes one signature on request",
+          "duration": 6.029957999999965,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["repository (IndexedDB)"],
+          "fullName": "repository (IndexedDB) resets the demo and remembers the Start here preference until then",
+          "status": "passed",
+          "title": "resets the demo and remembers the Start here preference until then",
+          "duration": 5.606417000000022,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1798612237039,
+      "endTime": 1798612237114.6064,
+      "status": "passed",
+      "message": "",
+      "name": "/Users/afthab/claude/ops-portfolio/hipaa-risk-assessment/src/data/repo.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["seed data"],
+          "fullName": "seed data is deterministic",
+          "status": "passed",
+          "title": "is deterministic",
+          "duration": 3.2686250000000143,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["seed data"],
+          "fullName": "seed data last year is final and passes every check, as a signed record should",
+          "status": "passed",
+          "title": "last year is final and passes every check, as a signed record should",
+          "duration": 4.385334,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["seed data"],
+          "fullName": "seed data this year is complete except the two treatment gaps and the signatures",
+          "status": "passed",
+          "title": "this year is complete except the two treatment gaps and the signatures",
+          "duration": 1.2015419999999892,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["seed data"],
+          "fullName": "seed data references only library entries and existing assets",
+          "status": "passed",
+          "title": "references only library entries and existing assets",
+          "duration": 4.797124999999994,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["seed data"],
+          "fullName": "seed data tells a believable year-over-year story",
+          "status": "passed",
+          "title": "tells a believable year-over-year story",
+          "duration": 12.90100000000001,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["seed data"],
+          "fullName": "seed data has overdue, due-soon, blocked and carried items to show",
+          "status": "passed",
+          "title": "has overdue, due-soon, blocked and carried items to show",
+          "duration": 0.795125000000013,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["seed data"],
+          "fullName": "seed data produces a full report",
+          "status": "passed",
+          "title": "produces a full report",
+          "duration": 4.014999999999986,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1798612236984,
+      "endTime": 1798612237016.015,
+      "status": "passed",
+      "message": "",
+      "name": "/Users/afthab/claude/ops-portfolio/hipaa-risk-assessment/src/data/seed.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["year-over-year comparison"],
+          "fullName": "year-over-year comparison matches pairs by threat event and vulnerability, not by id",
+          "status": "passed",
+          "title": "matches pairs by threat event and vulnerability, not by id",
+          "duration": 3.2845830000000262,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["year-over-year comparison"],
+          "fullName": "year-over-year comparison classifies each pair",
+          "status": "passed",
+          "title": "classifies each pair",
+          "duration": 2.4435410000000104,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["year-over-year comparison"],
+          "fullName": "year-over-year comparison counts levels in each year and the net change at High or above",
+          "status": "passed",
+          "title": "counts levels in each year and the net change at High or above",
+          "duration": 0.6026249999999891,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["year-over-year comparison"],
+          "fullName": "year-over-year comparison scores each year with its own method",
+          "status": "passed",
+          "title": "scores each year with its own method",
+          "duration": 0.6932920000000138,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["year-over-year comparison"],
+          "fullName": "year-over-year comparison puts risks that went up first, closed ones last",
+          "status": "passed",
+          "title": "puts risks that went up first, closed ones last",
+          "duration": 0.7612909999999999,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["year-over-year comparison"],
+          "fullName": "year-over-year comparison reports unchanged when ratings are identical",
+          "status": "passed",
+          "title": "reports unchanged when ratings are identical",
+          "duration": 0.5411670000000015,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1798612236965,
+      "endTime": 1798612236973.5413,
+      "status": "passed",
+      "message": "",
+      "name": "/Users/afthab/claude/ops-portfolio/hipaa-risk-assessment/src/domain/compare.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["sign-off and finalizing"],
+          "fullName": "sign-off and finalizing will not sign while earlier steps are incomplete",
+          "status": "passed",
+          "title": "will not sign while earlier steps are incomplete",
+          "duration": 6.556457999999992,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["sign-off and finalizing"],
+          "fullName": "sign-off and finalizing replaces a role's earlier signature",
+          "status": "passed",
+          "title": "replaces a role's earlier signature",
+          "duration": 1.5119579999999928,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["sign-off and finalizing"],
+          "fullName": "sign-off and finalizing finalizes only with both signatures",
+          "status": "passed",
+          "title": "finalizes only with both signatures",
+          "duration": 2.1320829999999944,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["sign-off and finalizing"],
+          "fullName": "sign-off and finalizing reopening clears signatures",
+          "status": "passed",
+          "title": "reopening clears signatures",
+          "duration": 1.359375,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["editing"],
+          "fullName": "editing refuses to edit a final assessment",
+          "status": "passed",
+          "title": "refuses to edit a final assessment",
+          "duration": 0.7281670000000133,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["editing"],
+          "fullName": "editing removes signatures when content changes, because the signers approved the old version",
+          "status": "passed",
+          "title": "removes signatures when content changes, because the signers approved the old version",
+          "duration": 0.9984999999999786,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["editing"],
+          "fullName": "editing keeps signatures and the timestamp when nothing changed or only the step moved",
+          "status": "passed",
+          "title": "keeps signatures and the timestamp when nothing changed or only the step moved",
+          "duration": 1.1905419999999935,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["editing"],
+          "fullName": "editing does not mutate the original",
+          "status": "passed",
+          "title": "does not mutate the original",
+          "duration": 0.31774999999998954,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["carrying forward to next year"],
+          "fullName": "carrying forward to next year copies scope and scenarios, clears ratings and carries only open work",
+          "status": "passed",
+          "title": "copies scope and scenarios, clears ratings and carries only open work",
+          "duration": 1.9604999999999961,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["carrying forward to next year"],
+          "fullName": "carrying forward to next year keeps the original source when an item is carried twice",
+          "status": "passed",
+          "title": "keeps the original source when an item is carried twice",
+          "duration": 0.6144580000000133,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["exports"],
+          "fullName": "exports escapes CSV cells and neutralises spreadsheet formulas",
+          "status": "passed",
+          "title": "escapes CSV cells and neutralises spreadsheet formulas",
+          "duration": 0.46541699999997377,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["exports"],
+          "fullName": "exports exports the register in rank order and the plan with timing",
+          "status": "passed",
+          "title": "exports the register in rank order and the plan with timing",
+          "duration": 0.9309999999999832,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["dates"],
+          "fullName": "dates validates, adds and formats calendar dates",
+          "status": "passed",
+          "title": "validates, adds and formats calendar dates",
+          "duration": 1.1171670000000233,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1798612236975,
+      "endTime": 1798612236995.1172,
+      "status": "passed",
+      "message": "",
+      "name": "/Users/afthab/claude/ops-portfolio/hipaa-risk-assessment/src/domain/lifecycle.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["report sections"],
+          "fullName": "report sections includes every section in order, numbered, when there is a prior assessment",
+          "status": "passed",
+          "title": "includes every section in order, numbered, when there is a prior assessment",
+          "duration": 8.996375,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["report sections"],
+          "fullName": "report sections leaves out the comparison for a first assessment and renumbers",
+          "status": "passed",
+          "title": "leaves out the comparison for a first assessment and renumbers",
+          "duration": 4.660166000000004,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["executive summary"],
+          "fullName": "executive summary states scope, level counts, change and treatment in plain sentences",
+          "status": "passed",
+          "title": "states scope, level counts, change and treatment in plain sentences",
+          "duration": 1.432042000000024,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["executive summary"],
+          "fullName": "executive summary mentions undecided risks and unrated scenarios",
+          "status": "passed",
+          "title": "mentions undecided risks and unrated scenarios",
+          "duration": 1.1892919999999947,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["findings, heat map and plan"],
+          "fullName": "findings, heat map and plan ranks findings by level and score and carries the decision",
+          "status": "passed",
+          "title": "ranks findings by level and score and carries the decision",
+          "duration": 1.2047080000000108,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["findings, heat map and plan"],
+          "fullName": "findings, heat map and plan places every rated finding in the heat map",
+          "status": "passed",
+          "title": "places every rated finding in the heat map",
+          "duration": 0.8095419999999933,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["findings, heat map and plan"],
+          "fullName": "findings, heat map and plan builds treatment rows with timing",
+          "status": "passed",
+          "title": "builds treatment rows with timing",
+          "duration": 0.765166999999991,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["findings, heat map and plan"],
+          "fullName": "findings, heat map and plan shows accepted risks with the justification and approver in place of action and owner",
+          "status": "passed",
+          "title": "shows accepted risks with the justification and approver in place of action and owner",
+          "duration": 1.0958750000000066,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["methodology, coverage and sign-off"],
+          "fullName": "methodology, coverage and sign-off documents the method, both NIST tables and the references",
+          "status": "passed",
+          "title": "documents the method, both NIST tables and the references",
+          "duration": 2.0341669999999965,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["methodology, coverage and sign-off"],
+          "fullName": "methodology, coverage and sign-off reports Security Rule coverage with addressable decisions",
+          "status": "passed",
+          "title": "reports Security Rule coverage with addressable decisions",
+          "duration": 1.0293340000000057,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["methodology, coverage and sign-off"],
+          "fullName": "methodology, coverage and sign-off is a draft listing open errors until final",
+          "status": "passed",
+          "title": "is a draft listing open errors until final",
+          "duration": 1.1674170000000004,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["text helpers"],
+          "fullName": "text helpers pluralises and joins lists",
+          "status": "passed",
+          "title": "pluralises and joins lists",
+          "duration": 0.3006249999999966,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1798612236970,
+      "endTime": 1798612236995.3005,
+      "status": "passed",
+      "message": "",
+      "name": "/Users/afthab/claude/ops-portfolio/hipaa-risk-assessment/src/domain/report.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["overall likelihood (NIST SP 800-30 Table G-5)"],
+          "fullName": "overall likelihood (NIST SP 800-30 Table G-5) matches the published table cell by cell at the corners and centre",
+          "status": "passed",
+          "title": "matches the published table cell by cell at the corners and centre",
+          "duration": 2.199542000000008,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["overall likelihood (NIST SP 800-30 Table G-5)"],
+          "fullName": "overall likelihood (NIST SP 800-30 Table G-5) never decreases when either input goes up",
+          "status": "passed",
+          "title": "never decreases when either input goes up",
+          "duration": 1.08083400000001,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["overall likelihood (NIST SP 800-30 Table G-5)"],
+          "fullName": "overall likelihood (NIST SP 800-30 Table G-5) is a 5x5 table of levels",
+          "status": "passed",
+          "title": "is a 5x5 table of levels",
+          "duration": 0.9286250000000109,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["level of risk, NIST SP 800-30 Table I-2"],
+          "fullName": "level of risk, NIST SP 800-30 Table I-2 reads the published cells",
+          "status": "passed",
+          "title": "reads the published cells",
+          "duration": 0.538125000000008,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["level of risk, NIST SP 800-30 Table I-2"],
+          "fullName": "level of risk, NIST SP 800-30 Table I-2 is asymmetric: very likely but trivial stays Very low, unlikely but severe is Low",
+          "status": "passed",
+          "title": "is asymmetric: very likely but trivial stays Very low, unlikely but severe is Low",
+          "duration": 0.21104199999999196,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["level of risk, NIST SP 800-30 Table I-2"],
+          "fullName": "level of risk, NIST SP 800-30 Table I-2 treats High and Very high likelihood the same, as the table does",
+          "status": "passed",
+          "title": "treats High and Very high likelihood the same, as the table does",
+          "duration": 0.8577080000000024,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["score bands method"],
+          "fullName": "score bands method bands every possible product into one level with the documented edges",
+          "status": "passed",
+          "title": "bands every possible product into one level with the documented edges",
+          "duration": 0.4794170000000122,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["score bands method"],
+          "fullName": "score bands method rejects scores outside 1 to 25 or fractional",
+          "status": "passed",
+          "title": "rejects scores outside 1 to 25 or fractional",
+          "duration": 0.46945800000000304,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["score bands method"],
+          "fullName": "score bands method is symmetric, unlike the NIST matrix, and differs from it where it should",
+          "status": "passed",
+          "title": "is symmetric, unlike the NIST matrix, and differs from it where it should",
+          "duration": 1.3822079999999914,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["score bands method"],
+          "fullName": "score bands method both grids are monotonic: more likely or more severe is never lower risk",
+          "status": "passed",
+          "title": "both grids are monotonic: more likely or more severe is never lower risk",
+          "duration": 1.3434999999999775,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["impact and scoring"],
+          "fullName": "impact and scoring uses the high-water mark across confidentiality, integrity and availability",
+          "status": "passed",
+          "title": "uses the high-water mark across confidentiality, integrity and availability",
+          "duration": 0.40500000000000114,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["impact and scoring"],
+          "fullName": "impact and scoring scores a rating end to end",
+          "status": "passed",
+          "title": "scores a rating end to end",
+          "duration": 0.9400410000000079,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["impact and scoring"],
+          "fullName": "impact and scoring orders by level, then score, then impact",
+          "status": "passed",
+          "title": "orders by level, then score, then impact",
+          "duration": 0.48133300000000645,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["impact and scoring"],
+          "fullName": "impact and scoring counts heat map cells by likelihood row and impact column",
+          "status": "passed",
+          "title": "counts heat map cells by likelihood row and impact column",
+          "duration": 0.22124999999999773,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["impact and scoring"],
+          "fullName": "impact and scoring counts levels",
+          "status": "passed",
+          "title": "counts levels",
+          "duration": 0.13408300000000395,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1798612236964,
+      "endTime": 1798612236977.134,
+      "status": "passed",
+      "message": "",
+      "name": "/Users/afthab/claude/ops-portfolio/hipaa-risk-assessment/src/domain/risk.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["timing and overdue math"],
+          "fullName": "timing and overdue math counts whole days overdue",
+          "status": "passed",
+          "title": "counts whole days overdue",
+          "duration": 3.7126249999999743,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["timing and overdue math"],
+          "fullName": "timing and overdue math is not overdue on the due date itself",
+          "status": "passed",
+          "title": "is not overdue on the due date itself",
+          "duration": 0.8420419999999922,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["timing and overdue math"],
+          "fullName": "timing and overdue math marks due soon up to and including 14 days, on track after",
+          "status": "passed",
+          "title": "marks due soon up to and including 14 days, on track after",
+          "duration": 0.4515829999999994,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["timing and overdue math"],
+          "fullName": "timing and overdue math counts across a daylight saving change and a leap day without drifting",
+          "status": "passed",
+          "title": "counts across a daylight saving change and a leap day without drifting",
+          "duration": 0.6098340000000064,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["timing and overdue math"],
+          "fullName": "timing and overdue math done items are never overdue, and progress comes from milestones",
+          "status": "passed",
+          "title": "done items are never overdue, and progress comes from milestones",
+          "duration": 0.46508300000002123,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["timing and overdue math"],
+          "fullName": "timing and overdue math accepted risks and undecided items have no timing",
+          "status": "passed",
+          "title": "accepted risks and undecided items have no timing",
+          "duration": 0.318333999999993,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["status transitions"],
+          "fullName": "status transitions will not close an item with open milestones",
+          "status": "passed",
+          "title": "will not close an item with open milestones",
+          "duration": 1.0294170000000236,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["status transitions"],
+          "fullName": "status transitions records the completion date when done and clears it when reopened",
+          "status": "passed",
+          "title": "records the completion date when done and clears it when reopened",
+          "duration": 0.49483299999999986,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["status transitions"],
+          "fullName": "status transitions requires a reason to block and clears it when unblocked",
+          "status": "passed",
+          "title": "requires a reason to block and clears it when unblocked",
+          "duration": 1.0522499999999866,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["status transitions"],
+          "fullName": "status transitions refuses to track status on accepted risks",
+          "status": "passed",
+          "title": "refuses to track status on accepted risks",
+          "duration": 0.3015000000000043,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["plan"],
+          "fullName": "plan suggests sooner due dates for higher risks",
+          "status": "passed",
+          "title": "suggests sooner due dates for higher risks",
+          "duration": 0.35616600000000176,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["plan"],
+          "fullName": "plan lists risks at or above the threshold, highest first",
+          "status": "passed",
+          "title": "lists risks at or above the threshold, highest first",
+          "duration": 0.6505839999999807,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["plan"],
+          "fullName": "plan summarises decisions, statuses and timing",
+          "status": "passed",
+          "title": "summarises decisions, statuses and timing",
+          "duration": 0.5123329999999839,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1798612236965,
+      "endTime": 1798612236976.5125,
+      "status": "passed",
+      "message": "",
+      "name": "/Users/afthab/claude/ops-portfolio/hipaa-risk-assessment/src/domain/treatment.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["the fixture"],
+          "fullName": "the fixture is complete up to sign-off",
+          "status": "passed",
+          "title": "is complete up to sign-off",
+          "duration": 6.477499999999992,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["scope"],
+          "fullName": "scope requires people, a valid period, locations, systems and flows",
+          "status": "passed",
+          "title": "requires people, a valid period, locations, systems and flows",
+          "duration": 0.8078330000000165,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["scope"],
+          "fullName": "scope rejects impossible dates",
+          "status": "passed",
+          "title": "rejects impossible dates",
+          "duration": 0.9555420000000083,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["scope"],
+          "fullName": "scope checks each system and flow, and only warns about unencrypted flows or missing BAAs",
+          "status": "passed",
+          "title": "checks each system and flow, and only warns about unencrypted flows or missing BAAs",
+          "duration": 1.2100419999999872,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["assets"],
+          "fullName": "assets needs an asset for every scoped system and an owner and location for each asset",
+          "status": "passed",
+          "title": "needs an asset for every scoped system and an owner and location for each asset",
+          "duration": 0.30237499999998363,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["assets"],
+          "fullName": "assets flags assets tied to removed systems and warns about locations outside scope",
+          "status": "passed",
+          "title": "flags assets tied to removed systems and warns about locations outside scope",
+          "duration": 0.3772080000000244,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["threats and vulnerabilities"],
+          "fullName": "threats and vulnerabilities needs complete pairs, no duplicates and no removed assets",
+          "status": "passed",
+          "title": "needs complete pairs, no duplicates and no removed assets",
+          "duration": 0.3128330000000119,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["threats and vulnerabilities"],
+          "fullName": "threats and vulnerabilities warns when a high-criticality ePHI asset has no scenario",
+          "status": "passed",
+          "title": "warns when a high-criticality ePHI asset has no scenario",
+          "duration": 0.2749170000000163,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["current controls"],
+          "fullName": "current controls needs a status for every control and evidence for implemented or partial ones",
+          "status": "passed",
+          "title": "needs a status for every control and evidence for implemented or partial ones",
+          "duration": 1.1070830000000171,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["current controls"],
+          "fullName": "current controls needs linked controls or a note for every scenario",
+          "status": "passed",
+          "title": "needs linked controls or a note for every scenario",
+          "duration": 0.6614590000000078,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["current controls"],
+          "fullName": "current controls requires a documented decision for addressable specs that are not implemented (164.306(d)(3))",
+          "status": "passed",
+          "title": "requires a documented decision for addressable specs that are not implemented (164.306(d)(3))",
+          "duration": 0.8591250000000059,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["current controls"],
+          "fullName": "current controls only warns when a required spec has no implemented control, so it lands in the treatment plan",
+          "status": "passed",
+          "title": "only warns when a required spec has no implemented control, so it lands in the treatment plan",
+          "duration": 0.371832999999981,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["current controls"],
+          "fullName": "current controls counts a spec as covered when any one mapped control is implemented",
+          "status": "passed",
+          "title": "counts a spec as covered when any one mapped control is implemented",
+          "duration": 0.6557499999999834,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["likelihood and impact"],
+          "fullName": "likelihood and impact needs every scenario rated, with an impact and a rationale for High and above",
+          "status": "passed",
+          "title": "needs every scenario rated, with an impact and a rationale for High and above",
+          "duration": 0.2562910000000045,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["likelihood and impact"],
+          "fullName": "likelihood and impact does not require a rationale below High",
+          "status": "passed",
+          "title": "does not require a rationale below High",
+          "duration": 0.138417000000004,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["risk determination"],
+          "fullName": "risk determination needs all ratings and a tolerance statement",
+          "status": "passed",
+          "title": "needs all ratings and a tolerance statement",
+          "duration": 0.13620800000001054,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["treatment plan"],
+          "fullName": "treatment plan only asks for decisions on risks at or above the threshold",
+          "status": "passed",
+          "title": "only asks for decisions on risks at or above the threshold",
+          "duration": 0.15862500000000068,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["treatment plan"],
+          "fullName": "treatment plan needs plan, owner and due date to mitigate",
+          "status": "passed",
+          "title": "needs plan, owner and due date to mitigate",
+          "duration": 0.24029200000001083,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["treatment plan"],
+          "fullName": "treatment plan needs a justification and approver to accept, and forbids accepting Very high",
+          "status": "passed",
+          "title": "needs a justification and approver to accept, and forbids accepting Very high",
+          "duration": 0.26379199999999514,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["treatment plan"],
+          "fullName": "treatment plan needs a reason when blocked, and warns when the target is not lower",
+          "status": "passed",
+          "title": "needs a reason when blocked, and warns when the target is not lower",
+          "duration": 0.17766699999998536,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["report and progress"],
+          "fullName": "report and progress lists the unfinished steps and missing signatures",
+          "status": "passed",
+          "title": "lists the unfinished steps and missing signatures",
+          "duration": 0.3704170000000033,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["report and progress"],
+          "fullName": "report and progress is complete with both signatures and every step done",
+          "status": "passed",
+          "title": "is complete with both signatures and every step done",
+          "duration": 0.5548750000000098,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["report and progress"],
+          "fullName": "report and progress rejects an invalid signature date",
+          "status": "passed",
+          "title": "rejects an invalid signature date",
+          "duration": 0.4695830000000001,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["report and progress"],
+          "fullName": "report and progress never reports 100% while anything is incomplete",
+          "status": "passed",
+          "title": "never reports 100% while anything is incomplete",
+          "duration": 0.584083000000021,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1798612236972,
+      "endTime": 1798612236990.584,
+      "status": "passed",
+      "message": "",
+      "name": "/Users/afthab/claude/ops-portfolio/hipaa-risk-assessment/src/domain/validation.test.ts"
+    }
+  ]
+}

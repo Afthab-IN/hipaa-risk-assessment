@@ -343,7 +343,7 @@ export function TreatmentStep({ a, result, readOnly, edit }: StepProps) {
 
   return (
     <>
-      <StepHead title="Treatment plan" cites={['164.308(a)(1)(ii)(B)', 'NIST SP 800-66 Rev. 2, 3.2']}>
+      <StepHead title="Treatment plan" cites={['164.308(a)(1)(ii)(B)', 'NIST SP 800-66 Rev. 2, Sec. 4']}>
         Risk management means reducing risks to a reasonable and appropriate level. Every risk at or above{' '}
         {LEVEL_NAMES[a.threshold]} needs a decision. Mitigation needs a plan, an owner and a date; acceptance
         needs a reason and a leader who accepts it.

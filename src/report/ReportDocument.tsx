@@ -71,7 +71,7 @@ export function ReportDocument({ report: r }: { report: Report }) {
           {r.sections.map((s) => (
             <li key={s.id}>
               <a href={`#rpt-${s.id}`}>
-                <span className="num">{s.number}.</span> {s.title}
+                {s.number}. {s.title}
               </a>
             </li>
           ))}

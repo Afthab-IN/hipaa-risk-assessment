@@ -241,7 +241,7 @@ export function ScopeStep({ a, result, readOnly, edit }: StepProps) {
 
   return (
     <>
-      <StepHead title="Scope" cites={['164.308(a)(1)(ii)(A)', 'NIST SP 800-66 Rev. 2, 3.1']}>
+      <StepHead title="Scope" cites={['164.308(a)(1)(ii)(A)', 'NIST SP 800-66 Rev. 2, Sec. 3']}>
         The risk analysis must cover all ePHI the organization creates, receives, maintains or transmits,
         wherever it lives. Name the people accountable, the locations, every system that touches ePHI and how
         ePHI moves between them.
