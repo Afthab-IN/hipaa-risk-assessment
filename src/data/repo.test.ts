@@ -65,7 +65,9 @@ describe('repository (IndexedDB)', () => {
   });
 
   it('refuses to edit, delete or carry forward the wrong things', async () => {
-    await expect(repo.update(db, 'SRA-2025', (d) => ({ ...d, tolerance: 'x' }), NOW)).rejects.toThrow(/read-only/);
+    await expect(repo.update(db, 'SRA-2025', (d) => ({ ...d, tolerance: 'x' }), NOW)).rejects.toThrow(
+      /read-only/,
+    );
     await expect(repo.deleteDraft(db, 'SRA-2025')).rejects.toThrow(/cannot be deleted/);
     await expect(repo.startNext(db, 'SRA-2026', NOW)).rejects.toThrow(/final, signed/);
     await expect(repo.startNext(db, 'SRA-2025', NOW)).rejects.toThrow(/already exists/);
@@ -88,7 +90,9 @@ describe('repository (IndexedDB)', () => {
     const next = await repo.startNext(db, 'SRA-2026', new Date(2027, 10, 1));
     expect(next.id).toBe('SRA-2027');
     expect(next.priorId).toBe('SRA-2026');
-    expect(Object.values(next.treatments).every((t) => t.decision !== 'accept' && t.status !== 'done')).toBe(true);
+    expect(Object.values(next.treatments).every((t) => t.decision !== 'accept' && t.status !== 'done')).toBe(
+      true,
+    );
     expect((await repo.listAssessments(db)).map((a) => a.id)).toEqual(['SRA-2027', 'SRA-2026', 'SRA-2025']);
 
     await repo.deleteDraft(db, 'SRA-2027');

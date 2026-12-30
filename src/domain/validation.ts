@@ -39,7 +39,8 @@ class Checker {
       failed = true;
       this.issues.push({ step: this.step, ref, message, severity: 'error' });
     };
-    const warn = (message: string) => this.issues.push({ step: this.step, ref, message, severity: 'warning' });
+    const warn = (message: string) =>
+      this.issues.push({ step: this.step, ref, message, severity: 'warning' });
     fn(err, warn);
     this.total += 1;
     if (!failed) this.done += 1;
@@ -65,7 +66,8 @@ export function validateScope(a: Assessment): StepResult {
     if (blank(s.organization)) err('Name the organization being assessed.');
   });
   c.unit('period', (err) => {
-    if (!isISODate(s.periodStart) || !isISODate(s.periodEnd)) err('Enter the assessment period start and end dates.');
+    if (!isISODate(s.periodStart) || !isISODate(s.periodEnd))
+      err('Enter the assessment period start and end dates.');
     else if (s.periodStart > s.periodEnd) err('The assessment period ends before it starts.');
   });
   c.unit('people', (err) => {
@@ -76,14 +78,16 @@ export function validateScope(a: Assessment): StepResult {
     if (s.locations.length === 0) err('Select at least one location in scope.');
   });
   c.unit('systems', (err) => {
-    if (s.systems.length === 0) err('List at least one system that creates, receives, maintains or transmits ePHI.');
+    if (s.systems.length === 0)
+      err('List at least one system that creates, receives, maintains or transmits ePHI.');
   });
   for (const sys of s.systems) {
     c.unit(sys.id, (err) => {
       const label = sys.name.trim() || 'A system';
       if (blank(sys.name)) err('A system has no name.');
       if (blank(sys.owner)) err(`${label} has no owner.`);
-      if (sys.ephi.length === 0) err(`${label}: say whether it creates, receives, maintains or transmits ePHI.`);
+      if (sys.ephi.length === 0)
+        err(`${label}: say whether it creates, receives, maintains or transmits ePHI.`);
     });
   }
   c.unit('flows', (err) => {
@@ -96,7 +100,8 @@ export function validateScope(a: Assessment): StepResult {
       if (blank(f.data)) err(`${label}: describe the ePHI that moves.`);
       if (blank(f.channel)) err(`${label}: name the channel (for example SFTP, HTTPS API, fax).`);
       if (f.encrypted === 'unknown') err(`${label}: confirm whether the flow is encrypted in transit.`);
-      if (f.encrypted === 'no') warn(`${label} is not encrypted in transit. Make sure a risk scenario covers it.`);
+      if (f.encrypted === 'no')
+        warn(`${label} is not encrypted in transit. Make sure a risk scenario covers it.`);
       if (f.baa === 'no') warn(`${label}: the receiving party has no BAA on file.`);
     });
   }
@@ -122,10 +127,12 @@ export function validateAssets(a: Assessment): StepResult {
       if (blank(as.name)) err('An asset has no name.');
       if (blank(as.owner)) err(`${label} has no owner.`);
       if (as.locations.length === 0) err(`${label}: pick where it is used.`);
-      if (as.systemId && !systemIds.has(as.systemId)) err(`${label} points to a system that is no longer in scope.`);
+      if (as.systemId && !systemIds.has(as.systemId))
+        err(`${label} points to a system that is no longer in scope.`);
       const outside = as.locations.filter((l) => !a.scope.locations.includes(l));
       if (outside.length) warn(`${label} is used at ${outside.join(', ')}, which is not in scope.`);
-      if (as.handlesEphi && as.records <= 0) warn(`${label}: estimate how many patient records it holds or reaches.`);
+      if (as.handlesEphi && as.records <= 0)
+        warn(`${label}: estimate how many patient records it holds or reaches.`);
     });
   }
   return c.result();
@@ -145,9 +152,11 @@ export function validateThreats(a: Assessment): StepResult {
       if (!SOURCE_BY_ID.get(s.sourceId)) err(`${event?.name ?? 'A scenario'}: pick the threat source.`);
       if (!VULN_BY_ID.get(s.vulnerabilityId)) err(`${event?.name ?? 'A scenario'}: pick the vulnerability.`);
       if (s.assetIds.length === 0) err(`${event?.name ?? 'A scenario'}: select the assets it affects.`);
-      if (s.assetIds.some((id) => !assetIds.has(id))) err(`${event?.name ?? 'A scenario'} lists an asset that was removed.`);
+      if (s.assetIds.some((id) => !assetIds.has(id)))
+        err(`${event?.name ?? 'A scenario'} lists an asset that was removed.`);
       const key = pairKey(s);
-      if (seen.has(key)) err(`${event?.name ?? 'A scenario'} pairs the same threat and vulnerability twice. Merge them.`);
+      if (seen.has(key))
+        err(`${event?.name ?? 'A scenario'} pairs the same threat and vulnerability twice. Merge them.`);
       seen.set(key, s.id);
     });
   }
@@ -202,7 +211,9 @@ export function validateControls(a: Assessment): StepResult {
   for (const s of a.scenarios) {
     c.unit(s.id, (err) => {
       if (s.controlIds.length === 0 && blank(s.noControlNote)) {
-        err(`${EVENT_BY_ID.get(s.threatEventId)?.name ?? 'A scenario'}: link the current controls, or note that none apply.`);
+        err(
+          `${EVENT_BY_ID.get(s.threatEventId)?.name ?? 'A scenario'}: link the current controls, or note that none apply.`,
+        );
       }
     });
   }
@@ -259,7 +270,8 @@ export function validateDetermination(a: Assessment): StepResult {
     else if (unrated) err(`${unrated} scenario${unrated === 1 ? ' is' : 's are'} not rated yet.`);
   });
   c.unit('tolerance', (err) => {
-    if (blank(a.tolerance)) err('Record leadership\'s risk tolerance: which levels must be treated and who can accept risk.');
+    if (blank(a.tolerance))
+      err("Record leadership's risk tolerance: which levels must be treated and who can accept risk.");
   });
   return c.result();
 }
@@ -275,7 +287,8 @@ export function validateTreatment(a: Assessment): StepResult {
         return;
       }
       if (t.decision === 'accept') {
-        if (row.scored.level === 5) err(`${name}: Very high risks cannot be accepted under Cedarline policy.`);
+        if (row.scored.level === 5)
+          err(`${name}: Very high risks cannot be accepted under Cedarline policy.`);
         if (blank(t.justification)) err(`${name}: explain why accepting this risk is reasonable.`);
         if (blank(t.approver)) err(`${name}: name the leader who accepted the risk.`);
         return;

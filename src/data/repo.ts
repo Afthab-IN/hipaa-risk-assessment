@@ -1,12 +1,5 @@
 import { toISODate } from '../domain/dates';
-import {
-  LifecycleError,
-  applyEdit,
-  finalize,
-  reopen,
-  sign,
-  startNextAssessment,
-} from '../domain/lifecycle';
+import { LifecycleError, applyEdit, finalize, reopen, sign, startNextAssessment } from '../domain/lifecycle';
 import type { Assessment, SignRole, StepId } from '../domain/types';
 import { STEPS } from '../domain/types';
 import type { SraDB } from './db';
@@ -55,7 +48,8 @@ export async function listAssessments(db: SraDB): Promise<Assessment[]> {
 
 async function mustGet(db: SraDB, id: string): Promise<Assessment> {
   const a = await db.assessments.get(id);
-  if (!a) throw new LifecycleError(`Assessment ${id} was not found. It may have been deleted in another tab.`);
+  if (!a)
+    throw new LifecycleError(`Assessment ${id} was not found. It may have been deleted in another tab.`);
   return a;
 }
 
@@ -99,7 +93,11 @@ export async function removeSignature(db: SraDB, id: string, role: SignRole, now
   await db.transaction('rw', db.assessments, async () => {
     const a = await mustGet(db, id);
     if (a.status === 'final') throw new LifecycleError('Reopen the assessment to change signatures.');
-    await db.assessments.put({ ...a, signOffs: a.signOffs.filter((s) => s.role !== role), updatedAt: now.toISOString() });
+    await db.assessments.put({
+      ...a,
+      signOffs: a.signOffs.filter((s) => s.role !== role),
+      updatedAt: now.toISOString(),
+    });
   });
 }
 
@@ -116,7 +114,9 @@ export async function reopenAssessment(db: SraDB, id: string, now: Date): Promis
     const a = await mustGet(db, id);
     const newer = (await db.assessments.toArray()).find((x) => x.priorId === id);
     if (newer) {
-      throw new LifecycleError(`${newer.title} was built from this one. Reopening it would break that comparison.`);
+      throw new LifecycleError(
+        `${newer.title} was built from this one. Reopening it would break that comparison.`,
+      );
     }
     const next = { ...reopen(a), updatedAt: now.toISOString() };
     await db.assessments.put(next);
@@ -128,7 +128,8 @@ export async function reopenAssessment(db: SraDB, id: string, now: Date): Promis
 export async function startNext(db: SraDB, fromId: string, now: Date): Promise<Assessment> {
   return db.transaction('rw', db.assessments, async () => {
     const from = await mustGet(db, fromId);
-    if (from.status !== 'final') throw new LifecycleError('Only a final, signed assessment can be carried forward.');
+    if (from.status !== 'final')
+      throw new LifecycleError('Only a final, signed assessment can be carried forward.');
     const next = startNextAssessment(from, toISODate(now), now.toISOString());
     if (await db.assessments.get(next.id)) {
       throw new LifecycleError(`${next.id} already exists. Open it instead, or delete that draft first.`);
@@ -141,7 +142,8 @@ export async function startNext(db: SraDB, fromId: string, now: Date): Promise<A
 export async function deleteDraft(db: SraDB, id: string): Promise<void> {
   await db.transaction('rw', db.assessments, async () => {
     const a = await mustGet(db, id);
-    if (a.status === 'final') throw new LifecycleError('Final assessments are records and cannot be deleted here.');
+    if (a.status === 'final')
+      throw new LifecycleError('Final assessments are records and cannot be deleted here.');
     await db.assessments.delete(id);
   });
 }

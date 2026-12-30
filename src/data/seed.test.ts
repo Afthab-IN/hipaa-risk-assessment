@@ -18,7 +18,10 @@ describe('seed data', () => {
   it('last year is final and passes every check, as a signed record should', () => {
     const r = validateAll(prior);
     for (const [step, res] of Object.entries(r)) {
-      expect(res.issues.filter((i) => i.severity === 'error'), step).toEqual([]);
+      expect(
+        res.issues.filter((i) => i.severity === 'error'),
+        step,
+      ).toEqual([]);
     }
     expect(prior.status).toBe('final');
     expect(prior.year).toBe(2025);
@@ -27,12 +30,17 @@ describe('seed data', () => {
   it('this year is complete except the two treatment gaps and the signatures', () => {
     const r = validateAll(current);
     for (const step of ['scope', 'assets', 'threats', 'controls', 'rating', 'determination'] as const) {
-      expect(r[step].issues.filter((i) => i.severity === 'error'), step).toEqual([]);
+      expect(
+        r[step].issues.filter((i) => i.severity === 'error'),
+        step,
+      ).toEqual([]);
     }
-    expect(r.treatment.issues.filter((i) => i.severity === 'error').map((i) => i.ref).sort()).toEqual([
-      SEED_GAPS.undecided,
-      SEED_GAPS.missingOwner,
-    ]);
+    expect(
+      r.treatment.issues
+        .filter((i) => i.severity === 'error')
+        .map((i) => i.ref)
+        .sort(),
+    ).toEqual([SEED_GAPS.undecided, SEED_GAPS.missingOwner]);
     expect(r.report.complete).toBe(false);
   });
 
@@ -44,7 +52,10 @@ describe('seed data', () => {
         expect(SOURCE_BY_ID.has(s.sourceId), s.id).toBe(true);
         expect(VULN_BY_ID.has(s.vulnerabilityId), s.id).toBe(true);
         expect(EVENT_BY_ID.get(s.threatEventId)!.sources, s.id).toContain(s.sourceId);
-        expect(s.assetIds.every((id) => assets.has(id)), s.id).toBe(true);
+        expect(
+          s.assetIds.every((id) => assets.has(id)),
+          s.id,
+        ).toBe(true);
       }
       expect(Object.keys(a.controls).sort()).toEqual(CONTROLS.map((c) => c.id).sort());
     }

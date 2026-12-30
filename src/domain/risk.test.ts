@@ -31,8 +31,10 @@ describe('overall likelihood (NIST SP 800-30 Table G-5)', () => {
   it('never decreases when either input goes up', () => {
     for (const i of LEVELS)
       for (const a of LEVELS) {
-        if (i < 5) expect(overallLikelihood((i + 1) as Level, a)).toBeGreaterThanOrEqual(overallLikelihood(i, a));
-        if (a < 5) expect(overallLikelihood(i, (a + 1) as Level)).toBeGreaterThanOrEqual(overallLikelihood(i, a));
+        if (i < 5)
+          expect(overallLikelihood((i + 1) as Level, a)).toBeGreaterThanOrEqual(overallLikelihood(i, a));
+        if (a < 5)
+          expect(overallLikelihood(i, (a + 1) as Level)).toBeGreaterThanOrEqual(overallLikelihood(i, a));
       }
   });
 
@@ -84,7 +86,8 @@ describe('score bands method', () => {
   });
 
   it('is symmetric, unlike the NIST matrix, and differs from it where it should', () => {
-    for (const l of LEVELS) for (const i of LEVELS) expect(riskLevel('score-bands', l, i)).toBe(riskLevel('score-bands', i, l));
+    for (const l of LEVELS)
+      for (const i of LEVELS) expect(riskLevel('score-bands', l, i)).toBe(riskLevel('score-bands', i, l));
     expect(riskLevel('score-bands', 5, 1)).toBe(2); // 5 -> Low, NIST says Very low
     expect(riskLevel('score-bands', 4, 4)).toBe(4); // 16 -> High, same as NIST
     expect(riskLevel('score-bands', 3, 5)).toBe(4); // 15 -> High, same as NIST
@@ -122,9 +125,20 @@ describe('impact and scoring', () => {
   });
 
   it('orders by level, then score, then impact', () => {
-    const r = (level: Level, score: number, impact: Level): ScoredRisk => ({ level, score, impact, likelihood: 1 });
+    const r = (level: Level, score: number, impact: Level): ScoredRisk => ({
+      level,
+      score,
+      impact,
+      likelihood: 1,
+    });
     const list = [r(3, 9, 3), r(4, 15, 5), r(3, 12, 4), r(4, 16, 4), r(3, 12, 3)];
-    expect(list.sort(compareScored)).toEqual([r(4, 16, 4), r(4, 15, 5), r(3, 12, 4), r(3, 12, 3), r(3, 9, 3)]);
+    expect(list.sort(compareScored)).toEqual([
+      r(4, 16, 4),
+      r(4, 15, 5),
+      r(3, 12, 4),
+      r(3, 12, 3),
+      r(3, 9, 3),
+    ]);
   });
 
   it('counts heat map cells by likelihood row and impact column', () => {

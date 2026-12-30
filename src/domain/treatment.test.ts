@@ -21,16 +21,27 @@ describe('timing and overdue math', () => {
   });
 
   it('is not overdue on the due date itself', () => {
-    expect(timing(mitigation('x', { dueDate: TODAY }), TODAY)).toMatchObject({ timing: 'due-soon', daysLeft: 0 });
+    expect(timing(mitigation('x', { dueDate: TODAY }), TODAY)).toMatchObject({
+      timing: 'due-soon',
+      daysLeft: 0,
+    });
   });
 
   it('marks due soon up to and including 14 days, on track after', () => {
-    expect(timing(mitigation('x', { dueDate: '2027-01-13' }), TODAY)).toMatchObject({ timing: 'due-soon', daysLeft: 14 });
-    expect(timing(mitigation('x', { dueDate: '2027-01-14' }), TODAY)).toMatchObject({ timing: 'on-track', daysLeft: 15 });
+    expect(timing(mitigation('x', { dueDate: '2027-01-13' }), TODAY)).toMatchObject({
+      timing: 'due-soon',
+      daysLeft: 14,
+    });
+    expect(timing(mitigation('x', { dueDate: '2027-01-14' }), TODAY)).toMatchObject({
+      timing: 'on-track',
+      daysLeft: 15,
+    });
   });
 
   it('counts across a daylight saving change and a leap day without drifting', () => {
-    expect(timing(mitigation('x', { dueDate: '2027-03-01' }), '2027-03-20')).toMatchObject({ daysOverdue: 19 });
+    expect(timing(mitigation('x', { dueDate: '2027-03-01' }), '2027-03-20')).toMatchObject({
+      daysOverdue: 19,
+    });
     expect(timing(mitigation('x', { dueDate: '2028-03-01' }), '2028-02-28').daysLeft).toBe(2);
   });
 
@@ -44,11 +55,18 @@ describe('timing and overdue math', () => {
       ],
     });
     expect(timing(t, TODAY)).toMatchObject({ timing: 'overdue', progress: 33 });
-    expect(timing({ ...t, status: 'done' }, TODAY)).toEqual({ timing: 'done', daysOverdue: 0, daysLeft: null, progress: 100 });
+    expect(timing({ ...t, status: 'done' }, TODAY)).toEqual({
+      timing: 'done',
+      daysOverdue: 0,
+      daysLeft: null,
+      progress: 100,
+    });
   });
 
   it('accepted risks and undecided items have no timing', () => {
-    expect(timing(mitigation('x', { decision: 'accept', dueDate: '2020-01-01' }), TODAY).timing).toBe('not-applicable');
+    expect(timing(mitigation('x', { decision: 'accept', dueDate: '2020-01-01' }), TODAY).timing).toBe(
+      'not-applicable',
+    );
     expect(timing(emptyTreatment('x'), TODAY).timing).toBe('not-applicable');
     expect(timing(mitigation('x', { dueDate: '' }), TODAY).timing).toBe('no-date');
   });
@@ -68,7 +86,10 @@ describe('status transitions', () => {
   });
 
   it('records the completion date when done and clears it when reopened', () => {
-    const all = { ...withMilestones, milestones: withMilestones.milestones.map((m) => ({ ...m, done: true })) };
+    const all = {
+      ...withMilestones,
+      milestones: withMilestones.milestones.map((m) => ({ ...m, done: true })),
+    };
     const done = transition(all, 'done', TODAY);
     expect(done).toMatchObject({ status: 'done', completedOn: TODAY });
     expect(transition(done, 'in-progress', TODAY)).toMatchObject({ status: 'in-progress', completedOn: '' });
@@ -95,8 +116,16 @@ describe('plan', () => {
 
   it('lists risks at or above the threshold, highest first', () => {
     const a = makeAssessment();
-    a.scenarios.push(scenario('RS-03', { threatEventId: 'TE-RANSOM', vulnerabilityId: 'V-PATCH', rating: rate(4, 4, { a: 5 }, 'x') }));
-    a.scenarios.push(scenario('RS-04', { threatEventId: 'TE-SNOOP', vulnerabilityId: 'V-RBAC', rating: null }));
+    a.scenarios.push(
+      scenario('RS-03', {
+        threatEventId: 'TE-RANSOM',
+        vulnerabilityId: 'V-PATCH',
+        rating: rate(4, 4, { a: 5 }, 'x'),
+      }),
+    );
+    a.scenarios.push(
+      scenario('RS-04', { threatEventId: 'TE-SNOOP', vulnerabilityId: 'V-RBAC', rating: null }),
+    );
     expect(requiringTreatment(a).map((r) => [r.scenario.id, r.scored.level])).toEqual([
       ['RS-03', 5],
       ['RS-01', 4],
@@ -105,9 +134,27 @@ describe('plan', () => {
 
   it('summarises decisions, statuses and timing', () => {
     const a = makeAssessment();
-    a.scenarios.push(scenario('RS-03', { threatEventId: 'TE-RANSOM', vulnerabilityId: 'V-PATCH', rating: rate(4, 4, { a: 5 }, 'x') }));
-    a.scenarios.push(scenario('RS-04', { threatEventId: 'TE-SNOOP', vulnerabilityId: 'V-RBAC', rating: rate(3, 3, { c: 3 }) }));
-    a.scenarios.push(scenario('RS-05', { threatEventId: 'TE-DEVICE', vulnerabilityId: 'V-FDE', rating: rate(3, 3, { c: 3 }) }));
+    a.scenarios.push(
+      scenario('RS-03', {
+        threatEventId: 'TE-RANSOM',
+        vulnerabilityId: 'V-PATCH',
+        rating: rate(4, 4, { a: 5 }, 'x'),
+      }),
+    );
+    a.scenarios.push(
+      scenario('RS-04', {
+        threatEventId: 'TE-SNOOP',
+        vulnerabilityId: 'V-RBAC',
+        rating: rate(3, 3, { c: 3 }),
+      }),
+    );
+    a.scenarios.push(
+      scenario('RS-05', {
+        threatEventId: 'TE-DEVICE',
+        vulnerabilityId: 'V-FDE',
+        rating: rate(3, 3, { c: 3 }),
+      }),
+    );
     a.treatments = {
       'RS-01': mitigation('RS-01', { dueDate: '2026-12-01', status: 'in-progress', carriedFrom: 'SRA-2025' }),
       'RS-03': mitigation('RS-03', { decision: 'transfer', dueDate: '2027-01-05' }),

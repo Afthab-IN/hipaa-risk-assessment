@@ -212,25 +212,125 @@ function assets(seed: number): Asset[] {
     records: number,
     owner: string,
     criticality: Asset['criticality'],
-  ): Asset => ({ id, name, type, systemId, locations, handlesEphi: records > 0, records, owner, criticality });
+  ): Asset => ({
+    id,
+    name,
+    type,
+    systemId,
+    locations,
+    handlesEphi: records > 0,
+    records,
+    owner,
+    criticality,
+  });
   return [
     a('A-01', 'ChartWell EHR tenant', 'cloud-service', 'SYS-EHR', ALL, n(148_000), PEOPLE.ehrLead, 'high'),
     a('A-02', 'Patient portal', 'application', 'SYS-EHR', ALL, n(61_000), PEOPLE.ehrLead, 'high'),
-    a('A-03', 'Staff and shared mailboxes', 'cloud-service', 'SYS-M365', ALL, n(38_000), PEOPLE.sysadmin, 'high'),
-    a('A-04', 'OneDrive and SharePoint', 'cloud-service', 'SYS-M365', ALL, n(17_500), PEOPLE.sysadmin, 'moderate'),
+    a(
+      'A-03',
+      'Staff and shared mailboxes',
+      'cloud-service',
+      'SYS-M365',
+      ALL,
+      n(38_000),
+      PEOPLE.sysadmin,
+      'high',
+    ),
+    a(
+      'A-04',
+      'OneDrive and SharePoint',
+      'cloud-service',
+      'SYS-M365',
+      ALL,
+      n(17_500),
+      PEOPLE.sysadmin,
+      'moderate',
+    ),
     a('A-05', 'File server (AVL-FS01)', 'server', 'SYS-FILES', ['AVL'], n(41_000), PEOPLE.sysadmin, 'high'),
     a('A-06', 'Domain controllers', 'server', '', ['AVL', 'CLT'], 0, PEOPLE.sysadmin, 'high'),
-    a('A-07', 'Backup appliance and cloud copy', 'backup', 'SYS-BACKUP', ['AVL'], n(148_000), PEOPLE.sysadmin, 'high'),
-    a('A-08', 'Clinic workstations (138)', 'endpoint', 'SYS-ENDPOINTS', CLINICS, n(9_000), PEOPLE.analyst, 'moderate'),
-    a('A-09', 'Staff laptops (46)', 'endpoint', 'SYS-ENDPOINTS', ['AVL', 'RCM', 'CLT', 'DUR'], n(4_800), PEOPLE.analyst, 'moderate'),
+    a(
+      'A-07',
+      'Backup appliance and cloud copy',
+      'backup',
+      'SYS-BACKUP',
+      ['AVL'],
+      n(148_000),
+      PEOPLE.sysadmin,
+      'high',
+    ),
+    a(
+      'A-08',
+      'Clinic workstations (138)',
+      'endpoint',
+      'SYS-ENDPOINTS',
+      CLINICS,
+      n(9_000),
+      PEOPLE.analyst,
+      'moderate',
+    ),
+    a(
+      'A-09',
+      'Staff laptops (46)',
+      'endpoint',
+      'SYS-ENDPOINTS',
+      ['AVL', 'RCM', 'CLT', 'DUR'],
+      n(4_800),
+      PEOPLE.analyst,
+      'moderate',
+    ),
     a('A-10', 'Phones with work apps', 'mobile', 'SYS-ENDPOINTS', ALL, n(2_400), PEOPLE.analyst, 'moderate'),
     a('A-11', 'Clinic networks and firewalls', 'network', '', CLINICS, 0, PEOPLE.sysadmin, 'high'),
     a('A-12', 'VPN and remote access', 'network', '', ['AVL', 'RCM'], 0, PEOPLE.sysadmin, 'high'),
-    a('A-13', 'Clearinghouse account and SFTP link', 'cloud-service', 'SYS-BILLING', ['AVL', 'RCM'], n(126_000), PEOPLE.revenue, 'high'),
-    a('A-14', 'Lab interface engine', 'application', 'SYS-LAB', CLINICS, n(52_000), PEOPLE.ehrLead, 'moderate'),
-    a('A-15', 'Phone system, voicemail and e-fax', 'cloud-service', 'SYS-PHONE', ALL, n(6_200), PEOPLE.analyst, 'moderate'),
-    a('A-16', 'Imaging and ECG devices', 'medical-device', 'SYS-IMAGING', ['CLT', 'DUR', 'TYS', 'CHA'], n(23_000), PEOPLE.clinicOps, 'high'),
-    a('A-17', 'Paper intake forms awaiting scanning', 'paper', '', ['AVL', 'BOO'], n(900), PEOPLE.clinicOps, 'low'),
+    a(
+      'A-13',
+      'Clearinghouse account and SFTP link',
+      'cloud-service',
+      'SYS-BILLING',
+      ['AVL', 'RCM'],
+      n(126_000),
+      PEOPLE.revenue,
+      'high',
+    ),
+    a(
+      'A-14',
+      'Lab interface engine',
+      'application',
+      'SYS-LAB',
+      CLINICS,
+      n(52_000),
+      PEOPLE.ehrLead,
+      'moderate',
+    ),
+    a(
+      'A-15',
+      'Phone system, voicemail and e-fax',
+      'cloud-service',
+      'SYS-PHONE',
+      ALL,
+      n(6_200),
+      PEOPLE.analyst,
+      'moderate',
+    ),
+    a(
+      'A-16',
+      'Imaging and ECG devices',
+      'medical-device',
+      'SYS-IMAGING',
+      ['CLT', 'DUR', 'TYS', 'CHA'],
+      n(23_000),
+      PEOPLE.clinicOps,
+      'high',
+    ),
+    a(
+      'A-17',
+      'Paper intake forms awaiting scanning',
+      'paper',
+      '',
+      ['AVL', 'BOO'],
+      n(900),
+      PEOPLE.clinicOps,
+      'low',
+    ),
   ];
 }
 
@@ -239,44 +339,113 @@ function ctl(status: ControlStatus, evidence: string, owner: string): ControlSta
 }
 
 const CURRENT_CONTROLS: Record<string, ControlState> = {
-  'CTL-SRA': ctl('implemented', 'Signed prior-year SRA report on file; this assessment in progress.', PEOPLE.itDirector),
-  'CTL-RMP': ctl('implemented', 'Treatment plan reviewed at the monthly security meeting; minutes on SharePoint.', PEOPLE.itDirector),
-  'CTL-SANCTION': ctl('implemented', 'Sanction policy v3 in the HR handbook; two sanctions logged this year.', PEOPLE.hr),
-  'CTL-ACCESS-REVIEW': ctl('partial', 'VIP alerts on; the monthly sampled review is not running yet.', PEOPLE.privacy),
-  'CTL-OFFBOARD': ctl('partial', 'Checklist exists; 4 of 31 leavers in the sample kept an account for over a day.', PEOPLE.hr),
-  'CTL-RBAC': ctl('partial', 'Clinical roles reviewed; front desk and billing roles still broad.', PEOPLE.ehrLead),
-  'CTL-TRAINING': ctl('implemented', 'Completion 96%; phishing click rate 6.1% over the last quarter.', PEOPLE.analyst),
-  'CTL-EDR': ctl('implemented', 'EDR console shows 100% of servers and 98% of workstations reporting.', PEOPLE.sysadmin),
-  'CTL-PATCH': ctl('implemented', 'Patch compliance report: 94% of devices current within 30 days.', PEOPLE.sysadmin),
-  'CTL-MFA': ctl('partial', 'MFA on all user mailboxes and VPN; 7 shared mailboxes still excluded.', PEOPLE.itDirector),
+  'CTL-SRA': ctl(
+    'implemented',
+    'Signed prior-year SRA report on file; this assessment in progress.',
+    PEOPLE.itDirector,
+  ),
+  'CTL-RMP': ctl(
+    'implemented',
+    'Treatment plan reviewed at the monthly security meeting; minutes on SharePoint.',
+    PEOPLE.itDirector,
+  ),
+  'CTL-SANCTION': ctl(
+    'implemented',
+    'Sanction policy v3 in the HR handbook; two sanctions logged this year.',
+    PEOPLE.hr,
+  ),
+  'CTL-ACCESS-REVIEW': ctl(
+    'partial',
+    'VIP alerts on; the monthly sampled review is not running yet.',
+    PEOPLE.privacy,
+  ),
+  'CTL-OFFBOARD': ctl(
+    'partial',
+    'Checklist exists; 4 of 31 leavers in the sample kept an account for over a day.',
+    PEOPLE.hr,
+  ),
+  'CTL-RBAC': ctl(
+    'partial',
+    'Clinical roles reviewed; front desk and billing roles still broad.',
+    PEOPLE.ehrLead,
+  ),
+  'CTL-TRAINING': ctl(
+    'implemented',
+    'Completion 96%; phishing click rate 6.1% over the last quarter.',
+    PEOPLE.analyst,
+  ),
+  'CTL-EDR': ctl(
+    'implemented',
+    'EDR console shows 100% of servers and 98% of workstations reporting.',
+    PEOPLE.sysadmin,
+  ),
+  'CTL-PATCH': ctl(
+    'implemented',
+    'Patch compliance report: 94% of devices current within 30 days.',
+    PEOPLE.sysadmin,
+  ),
+  'CTL-MFA': ctl(
+    'partial',
+    'MFA on all user mailboxes and VPN; 7 shared mailboxes still excluded.',
+    PEOPLE.itDirector,
+  ),
   'CTL-PAM': ctl('partial', 'Vault in use by IT; two vendor accounts still shared.', PEOPLE.sysadmin),
   'CTL-IR': ctl('implemented', 'IR plan v4; tabletop run in the spring with leadership.', PEOPLE.itDirector),
-  'CTL-BACKUP': ctl('partial', 'Nightly jobs succeed; immutable cloud copy enabled for the file server only.', PEOPLE.sysadmin),
+  'CTL-BACKUP': ctl(
+    'partial',
+    'Nightly jobs succeed; immutable cloud copy enabled for the file server only.',
+    PEOPLE.sysadmin,
+  ),
   'CTL-RESTORE-TEST': ctl('planned', '', PEOPLE.sysadmin),
-  'CTL-DR': ctl('implemented', 'DR plan with RTO and RPO per system, reviewed after the 2024 flooding.', PEOPLE.itDirector),
+  'CTL-DR': ctl(
+    'implemented',
+    'DR plan with RTO and RPO per system, reviewed after the 2024 flooding.',
+    PEOPLE.itDirector,
+  ),
   'CTL-DOWNTIME': ctl('partial', 'Downtime packets at 4 of 9 clinics.', PEOPLE.clinicOps),
   'CTL-LTE': ctl('partial', 'LTE failover live at 6 of 9 clinics.', PEOPLE.sysadmin),
   'CTL-BAA': ctl('partial', 'BAAs on file for 22 of 24 vendors; security reviews for 9.', PEOPLE.privacy),
   'CTL-FDE': ctl('partial', 'Encryption reported on 41 of 46 laptops.', PEOPLE.analyst),
   'CTL-MDM': ctl('partial', 'Company phones enrolled; personal phones with mail are not.', PEOPLE.analyst),
-  'CTL-LOCK': ctl('implemented', 'Group policy: lock after 10 minutes; tap badges at shared stations.', PEOPLE.sysadmin),
+  'CTL-LOCK': ctl(
+    'implemented',
+    'Group policy: lock after 10 minutes; tap badges at shared stations.',
+    PEOPLE.sysadmin,
+  ),
   'CTL-EMAIL-PROTECT': ctl('not-implemented', '', PEOPLE.analyst),
-  'CTL-TLS': ctl('implemented', 'Interface inventory shows TLS 1.2+ or SFTP on every external interface.', PEOPLE.ehrLead),
+  'CTL-TLS': ctl(
+    'implemented',
+    'Interface inventory shows TLS 1.2+ or SFTP on every external interface.',
+    PEOPLE.ehrLead,
+  ),
   'CTL-SHARING': ctl('planned', '', PEOPLE.sysadmin),
   'CTL-SEGMENT': ctl('not-implemented', '', PEOPLE.sysadmin),
-  'CTL-FACILITY': ctl('implemented', 'Badge readers on IT rooms; access list reviewed each quarter.', PEOPLE.itDirector),
+  'CTL-FACILITY': ctl(
+    'implemented',
+    'Badge readers on IT rooms; access list reviewed each quarter.',
+    PEOPLE.itDirector,
+  ),
   'CTL-ENVMON': ctl('not-implemented', '', PEOPLE.sysadmin),
-  'CTL-DISPOSAL': ctl('implemented', 'Certificates of destruction from the disposal vendor for every batch.', PEOPLE.analyst),
+  'CTL-DISPOSAL': ctl(
+    'implemented',
+    'Certificates of destruction from the disposal vendor for every batch.',
+    PEOPLE.analyst,
+  ),
 };
 
 const ADDRESSABLE_NOTES: Record<string, string> = {
   TERM: 'Reasonable and appropriate. Partly in place; automatic disablement from the HR system is in the treatment plan (RS-14).',
-  ACCAUTH: 'Reasonable and appropriate. Role cleanup for front desk and billing is under way; anonymous sharing will be disabled (RS-10).',
-  ACCMOD: 'Reasonable and appropriate. Managers approve role changes by ticket; the HR feed will close the gap at termination.',
-  LOGIN: 'Reasonable and appropriate. Sign-in alerts cover user mailboxes; shared mailboxes join when MFA is extended (RS-01).',
+  ACCAUTH:
+    'Reasonable and appropriate. Role cleanup for front desk and billing is under way; anonymous sharing will be disabled (RS-10).',
+  ACCMOD:
+    'Reasonable and appropriate. Managers approve role changes by ticket; the HR feed will close the gap at termination.',
+  LOGIN:
+    'Reasonable and appropriate. Sign-in alerts cover user mailboxes; shared mailboxes join when MFA is extended (RS-01).',
   PWD: 'Reasonable and appropriate. Password policy follows NIST SP 800-63B length rules; remaining shared vendor accounts move to the vault.',
-  TESTING: 'Reasonable and appropriate. Quarterly restore tests start this year (RS-18); DR plan was revised after the 2024 flooding.',
-  ENCREST: 'Reasonable and appropriate. Laptops without encryption are being replaced; phones are covered by app protection (RS-04, RS-05).',
+  TESTING:
+    'Reasonable and appropriate. Quarterly restore tests start this year (RS-18); DR plan was revised after the 2024 flooding.',
+  ENCREST:
+    'Reasonable and appropriate. Laptops without encryption are being replaced; phones are covered by app protection (RS-04, RS-05).',
 };
 
 function rating(initiation: Level, adverse: Level, impact: ImpactRating, rationale: string) {
@@ -297,7 +466,12 @@ const SCENARIOS: ScenarioSeed[] = [
     vulnerabilityId: 'V-MFA',
     assetIds: ['A-03', 'A-04'],
     controlIds: ['CTL-MFA', 'CTL-TRAINING', 'CTL-EDR'],
-    now: rating(5, 3, cia(4, 2, 1), 'Phishing reaches staff every week. MFA now covers user mailboxes, but 7 shared mailboxes with years of referral mail remain exposed.'),
+    now: rating(
+      5,
+      3,
+      cia(4, 2, 1),
+      'Phishing reaches staff every week. MFA now covers user mailboxes, but 7 shared mailboxes with years of referral mail remain exposed.',
+    ),
     prior: rating(5, 4, cia(4, 2, 1), 'No MFA on most mailboxes; two compromised accounts last year.'),
   },
   {
@@ -307,7 +481,12 @@ const SCENARIOS: ScenarioSeed[] = [
     vulnerabilityId: 'V-BACKUP',
     assetIds: ['A-05', 'A-06', 'A-07', 'A-08'],
     controlIds: ['CTL-EDR', 'CTL-BACKUP', 'CTL-IR'],
-    now: rating(4, 4, cia(4, 4, 5), 'Healthcare is a top ransomware target. Only the file server has an immutable copy; domain and EHR exports could be encrypted with the backups.'),
+    now: rating(
+      4,
+      4,
+      cia(4, 4, 5),
+      'Healthcare is a top ransomware target. Only the file server has an immutable copy; domain and EHR exports could be encrypted with the backups.',
+    ),
     prior: rating(4, 5, cia(4, 4, 5), 'Backups were on the domain and reachable with admin credentials.'),
   },
   {
@@ -317,8 +496,18 @@ const SCENARIOS: ScenarioSeed[] = [
     vulnerabilityId: 'V-PATCH',
     assetIds: ['A-05', 'A-06', 'A-11', 'A-12'],
     controlIds: ['CTL-PATCH', 'CTL-EDR'],
-    now: rating(4, 3, cia(4, 3, 4), 'Patch compliance is now 94% within 30 days; the VPN and firewalls get critical fixes within 7 days.'),
-    prior: rating(4, 4, cia(4, 3, 4), 'Servers ran 60 to 90 days behind; VPN firmware had a known exploited flaw for three weeks.'),
+    now: rating(
+      4,
+      3,
+      cia(4, 3, 4),
+      'Patch compliance is now 94% within 30 days; the VPN and firewalls get critical fixes within 7 days.',
+    ),
+    prior: rating(
+      4,
+      4,
+      cia(4, 3, 4),
+      'Servers ran 60 to 90 days behind; VPN firmware had a known exploited flaw for three weeks.',
+    ),
   },
   {
     id: 'RS-04',
@@ -327,7 +516,12 @@ const SCENARIOS: ScenarioSeed[] = [
     vulnerabilityId: 'V-FDE',
     assetIds: ['A-09'],
     controlIds: ['CTL-FDE', 'CTL-MDM'],
-    now: rating(3, 2, cia(3, 0, 1), 'Encryption now reports on 41 of 46 laptops; the other 5 rarely leave the Asheville office.'),
+    now: rating(
+      3,
+      2,
+      cia(3, 0, 1),
+      'Encryption now reports on 41 of 46 laptops; the other 5 rarely leave the Asheville office.',
+    ),
     prior: rating(3, 4, cia(3, 0, 1), 'No reporting on which laptops were encrypted.'),
   },
   {
@@ -337,7 +531,12 @@ const SCENARIOS: ScenarioSeed[] = [
     vulnerabilityId: 'V-MDM',
     assetIds: ['A-10'],
     controlIds: ['CTL-MDM', 'CTL-LOCK'],
-    now: rating(4, 3, cia(3, 0, 1), 'New this year: personal phones with the EHR app and mail are outside MDM, so a lost phone cannot be wiped.'),
+    now: rating(
+      4,
+      3,
+      cia(3, 0, 1),
+      'New this year: personal phones with the EHR app and mail are outside MDM, so a lost phone cannot be wiped.',
+    ),
     prior: 'absent',
   },
   {
@@ -347,7 +546,12 @@ const SCENARIOS: ScenarioSeed[] = [
     vulnerabilityId: 'V-AUDITLOG',
     assetIds: ['A-01'],
     controlIds: ['CTL-ACCESS-REVIEW', 'CTL-RBAC', 'CTL-SANCTION'],
-    now: rating(3, 4, cia(4, 1, 0), 'VIP and same-surname alerts are on; routine sampled review has not started, so most snooping would still go unseen.'),
+    now: rating(
+      3,
+      4,
+      cia(4, 1, 0),
+      'VIP and same-surname alerts are on; routine sampled review has not started, so most snooping would still go unseen.',
+    ),
     prior: rating(3, 5, cia(4, 1, 0), 'Access logs existed but nobody looked at them.'),
   },
   {
@@ -367,7 +571,12 @@ const SCENARIOS: ScenarioSeed[] = [
     vulnerabilityId: 'V-EMAIL-DLP',
     assetIds: ['A-03', 'A-15'],
     controlIds: ['CTL-TRAINING', 'CTL-EMAIL-PROTECT'],
-    now: rating(4, 4, cia(3, 0, 0), 'Care coordination now emails summaries to outside providers daily; three misdirected emails were reported this year.'),
+    now: rating(
+      4,
+      4,
+      cia(3, 0, 0),
+      'Care coordination now emails summaries to outside providers daily; three misdirected emails were reported this year.',
+    ),
     prior: rating(4, 3, cia(3, 0, 0), 'Low email volume to outside parties.'),
   },
   {
@@ -377,7 +586,12 @@ const SCENARIOS: ScenarioSeed[] = [
     vulnerabilityId: 'V-BAA',
     assetIds: ['A-13', 'A-14'],
     controlIds: ['CTL-BAA', 'CTL-TLS'],
-    now: rating(3, 4, cia(5, 2, 3), 'Large clearinghouse breaches in the sector showed one vendor can expose every claim. Two vendors with ePHI still lack a security review.'),
+    now: rating(
+      3,
+      4,
+      cia(5, 2, 3),
+      'Large clearinghouse breaches in the sector showed one vendor can expose every claim. Two vendors with ePHI still lack a security review.',
+    ),
     prior: rating(2, 4, cia(4, 2, 3), 'Vendor breaches were rare in our history.'),
   },
   {
@@ -387,7 +601,12 @@ const SCENARIOS: ScenarioSeed[] = [
     vulnerabilityId: 'V-SHARING',
     assetIds: ['A-04'],
     controlIds: ['CTL-SHARING'],
-    now: rating(4, 3, cia(3, 1, 0), 'New this year: a scan found 212 anonymous links in department sites, 9 to files with patient names.'),
+    now: rating(
+      4,
+      3,
+      cia(3, 1, 0),
+      'New this year: a scan found 212 anonymous links in department sites, 9 to files with patient names.',
+    ),
     prior: 'absent',
   },
   {
@@ -397,7 +616,12 @@ const SCENARIOS: ScenarioSeed[] = [
     vulnerabilityId: 'V-DOWNTIME',
     assetIds: ['A-01', 'A-02', 'A-08'],
     controlIds: ['CTL-DOWNTIME', 'CTL-DR'],
-    now: rating(3, 4, cia(0, 2, 4), 'Two EHR outages over 3 hours this year. Clinics with downtime packets kept seeing patients; the other five rescheduled.'),
+    now: rating(
+      3,
+      4,
+      cia(0, 2, 4),
+      'Two EHR outages over 3 hours this year. Clinics with downtime packets kept seeing patients; the other five rescheduled.',
+    ),
     prior: rating(3, 5, cia(0, 2, 4), 'No downtime procedures at any clinic.'),
   },
   {
@@ -407,7 +631,12 @@ const SCENARIOS: ScenarioSeed[] = [
     vulnerabilityId: 'V-SINGLE-ISP',
     assetIds: ['A-11', 'A-08'],
     controlIds: ['CTL-LTE', 'CTL-DOWNTIME'],
-    now: rating(4, 3, cia(0, 0, 3), 'Circuit outages happen several times a year; LTE failover now covers 6 of 9 clinics.'),
+    now: rating(
+      4,
+      3,
+      cia(0, 0, 3),
+      'Circuit outages happen several times a year; LTE failover now covers 6 of 9 clinics.',
+    ),
     prior: rating(4, 5, cia(0, 0, 3), 'Single circuit at every clinic.'),
   },
   {
@@ -417,7 +646,12 @@ const SCENARIOS: ScenarioSeed[] = [
     vulnerabilityId: 'V-FLOODPLAIN',
     assetIds: ['A-08', 'A-16', 'A-17'],
     controlIds: ['CTL-DR'],
-    now: rating(2, 4, cia(2, 0, 4), 'The 2024 hurricane flooding in western North Carolina closed the Boone clinic for 11 days. Its network rack sits at floor level.'),
+    now: rating(
+      2,
+      4,
+      cia(2, 0, 4),
+      'The 2024 hurricane flooding in western North Carolina closed the Boone clinic for 11 days. Its network rack sits at floor level.',
+    ),
     prior: rating(2, 3, cia(2, 0, 4), 'Flooding considered unlikely to reach clinic equipment.'),
   },
   {
@@ -427,7 +661,12 @@ const SCENARIOS: ScenarioSeed[] = [
     vulnerabilityId: 'V-OFFBOARD',
     assetIds: ['A-01', 'A-03', 'A-12'],
     controlIds: ['CTL-OFFBOARD'],
-    now: rating(3, 3, cia(4, 2, 0), 'Sample of 31 leavers: 4 kept an account for more than a day, one for 19 days.'),
+    now: rating(
+      3,
+      3,
+      cia(4, 2, 0),
+      'Sample of 31 leavers: 4 kept an account for more than a day, one for 19 days.',
+    ),
     prior: rating(3, 4, cia(4, 2, 0), 'No verification of account removal.'),
   },
   {
@@ -437,7 +676,12 @@ const SCENARIOS: ScenarioSeed[] = [
     vulnerabilityId: 'V-LEGACY-OS',
     assetIds: ['A-16'],
     controlIds: ['CTL-EDR'],
-    now: rating(4, 4, cia(3, 4, 4), 'Four ECG carts run an unsupported OS on the same network as workstations; EDR cannot be installed on them.'),
+    now: rating(
+      4,
+      4,
+      cia(3, 4, 4),
+      'Four ECG carts run an unsupported OS on the same network as workstations; EDR cannot be installed on them.',
+    ),
     prior: rating(3, 4, cia(3, 4, 4), 'Devices were believed to be isolated.'),
   },
   {
@@ -457,7 +701,12 @@ const SCENARIOS: ScenarioSeed[] = [
     vulnerabilityId: 'V-SERVER-ROOM',
     assetIds: ['A-05', 'A-06', 'A-07'],
     controlIds: ['CTL-BACKUP', 'CTL-FACILITY'],
-    now: rating(2, 2, cia(0, 3, 3), 'New UPS and a replaced storage array lowered the chance of a failure causing loss.'),
+    now: rating(
+      2,
+      2,
+      cia(0, 3, 3),
+      'New UPS and a replaced storage array lowered the chance of a failure causing loss.',
+    ),
     prior: rating(3, 3, cia(0, 3, 3), 'Storage array past end of support.'),
   },
   {
@@ -467,7 +716,12 @@ const SCENARIOS: ScenarioSeed[] = [
     vulnerabilityId: 'V-RESTORE',
     assetIds: ['A-07'],
     controlIds: ['CTL-BACKUP', 'CTL-RESTORE-TEST'],
-    now: rating(2, 4, cia(0, 3, 4), 'No restore has been timed; nobody knows whether the 24-hour recovery target for the file server is realistic.'),
+    now: rating(
+      2,
+      4,
+      cia(0, 3, 4),
+      'No restore has been timed; nobody knows whether the 24-hour recovery target for the file server is realistic.',
+    ),
     prior: rating(2, 4, cia(0, 3, 4), 'Restores were never tested.'),
   },
   {
@@ -477,7 +731,12 @@ const SCENARIOS: ScenarioSeed[] = [
     vulnerabilityId: 'V-SERVER-ROOM',
     assetIds: ['A-05', 'A-06'],
     controlIds: ['CTL-FACILITY'],
-    now: rating(2, 1, cia(0, 0, 3), 'The UPS and generator at Asheville carry the server room through any outage seen so far.'),
+    now: rating(
+      2,
+      1,
+      cia(0, 0, 3),
+      'The UPS and generator at Asheville carry the server room through any outage seen so far.',
+    ),
     prior: rating(2, 1, cia(0, 0, 3), 'UPS and generator in place.'),
   },
 ];
@@ -551,8 +810,12 @@ export function buildSeed(now: Date): Seed {
       securityOfficer: PEOPLE.itDirector,
       locations: [...ALL],
       systems: SYSTEMS.filter((s) => s.id !== 'SYS-IMAGING').map((s) => ({ ...s })),
-      flows: FLOWS.filter((f) => f.id !== 'F-08').map((f) => ({ ...f, encrypted: f.id === 'F-05' ? 'yes' : f.encrypted })),
-      notes: 'First assessment using the NIST SP 800-30 matrix. Imaging devices were treated as part of clinic workstations.',
+      flows: FLOWS.filter((f) => f.id !== 'F-08').map((f) => ({
+        ...f,
+        encrypted: f.id === 'F-05' ? 'yes' : f.encrypted,
+      })),
+      notes:
+        'First assessment using the NIST SP 800-30 matrix. Imaging devices were treated as part of clinic workstations.',
     },
     assets: assets(priorYear).filter((x) => x.id !== 'A-16' && x.id !== 'A-10'),
     scenarios: [
@@ -567,7 +830,11 @@ export function buildSeed(now: Date): Seed {
     ].map((s) => (s.assetIds.length ? s : { ...s, assetIds: ['A-08'] })),
     controls: {
       ...structuredClone(CURRENT_CONTROLS),
-      'CTL-PATCH': ctl('partial', 'Patching monthly when time allowed; servers 60 to 90 days behind.', PEOPLE.sysadmin),
+      'CTL-PATCH': ctl(
+        'partial',
+        'Patching monthly when time allowed; servers 60 to 90 days behind.',
+        PEOPLE.sysadmin,
+      ),
       'CTL-MFA': ctl('partial', 'MFA on VPN and admin accounts only.', PEOPLE.itDirector),
       'CTL-ACCESS-REVIEW': ctl('not-implemented', '', PEOPLE.privacy),
       'CTL-DOWNTIME': ctl('not-implemented', '', PEOPLE.clinicOps),
@@ -576,11 +843,17 @@ export function buildSeed(now: Date): Seed {
     },
     addressable: {
       ...ADDRESSABLE_NOTES,
-      REMIND: 'Reasonable and appropriate. Monthly phishing simulations start this year with follow-up coaching.',
+      REMIND:
+        'Reasonable and appropriate. Monthly phishing simulations start this year with follow-up coaching.',
     },
     treatments: {},
     signOffs: [
-      { role: 'security-officer', name: PEOPLE.itDirector, title: 'IT Director and Security Official', signedOn: priorEnd },
+      {
+        role: 'security-officer',
+        name: PEOPLE.itDirector,
+        title: 'IT Director and Security Official',
+        signedOn: priorEnd,
+      },
       { role: 'executive', name: PEOPLE.coo, title: 'Chief Operating Officer', signedOn: priorEnd },
     ],
     priorId: '',
@@ -610,7 +883,14 @@ export function buildSeed(now: Date): Seed {
       owner: PEOPLE.itDirector,
       dueDate: pd(90),
       status: 'in-progress',
-      milestones: ms([['Block legacy authentication', false], ['MFA for user mailboxes', false], ['MFA for shared mailboxes', false]], 'P01'),
+      milestones: ms(
+        [
+          ['Block legacy authentication', false],
+          ['MFA for user mailboxes', false],
+          ['MFA for shared mailboxes', false],
+        ],
+        'P01',
+      ),
       targetLevel: 3,
     }),
     'RS-02': treatment('RS-02', {
@@ -618,30 +898,98 @@ export function buildSeed(now: Date): Seed {
       owner: PEOPLE.sysadmin,
       dueDate: pd(120),
       status: 'in-progress',
-      milestones: ms([['Immutable cloud copy', false], ['Separate backup admin accounts', false], ['Ransomware restore exercise', false]], 'P02'),
+      milestones: ms(
+        [
+          ['Immutable cloud copy', false],
+          ['Separate backup admin accounts', false],
+          ['Ransomware restore exercise', false],
+        ],
+        'P02',
+      ),
       targetLevel: 3,
     }),
-    'RS-03': done('RS-03', 'Weekly server patch window; 7-day target for internet-facing fixes.', PEOPLE.sysadmin, 120, 101, ['Patch window agreed with clinics', 'VPN firmware current']),
-    'RS-04': done('RS-04', 'Enforce disk encryption through endpoint management and report weekly.', PEOPLE.analyst, 150, 133, ['Encryption policy pushed', 'Weekly report to IT director']),
-    'RS-06': done('RS-06', 'Turn on EHR VIP and same-surname alerts routed to the privacy office.', PEOPLE.privacy, 150, 140, ['Alerts enabled in ChartWell']),
-    'RS-07': done('RS-07', 'Narrow clinical roles to home clinics with a break-glass option.', PEOPLE.ehrLead, 180, 172, ['Role design approved', 'Roles migrated']),
+    'RS-03': done(
+      'RS-03',
+      'Weekly server patch window; 7-day target for internet-facing fixes.',
+      PEOPLE.sysadmin,
+      120,
+      101,
+      ['Patch window agreed with clinics', 'VPN firmware current'],
+    ),
+    'RS-04': done(
+      'RS-04',
+      'Enforce disk encryption through endpoint management and report weekly.',
+      PEOPLE.analyst,
+      150,
+      133,
+      ['Encryption policy pushed', 'Weekly report to IT director'],
+    ),
+    'RS-06': done(
+      'RS-06',
+      'Turn on EHR VIP and same-surname alerts routed to the privacy office.',
+      PEOPLE.privacy,
+      150,
+      140,
+      ['Alerts enabled in ChartWell'],
+    ),
+    'RS-07': done(
+      'RS-07',
+      'Narrow clinical roles to home clinics with a break-glass option.',
+      PEOPLE.ehrLead,
+      180,
+      172,
+      ['Role design approved', 'Roles migrated'],
+    ),
     'RS-08': treatment('RS-08', {
       decision: 'accept',
       justification: 'Low external email volume; staff use the portal for most patient messages.',
       approver: PEOPLE.coo,
       targetLevel: null,
     }),
-    'RS-09': done('RS-09', 'Collect missing BAAs and start yearly vendor security questionnaires.', PEOPLE.privacy, 200, 188, ['BAA gap list', 'Questionnaires sent']),
-    'RS-11': done('RS-11', 'Agree an availability commitment and incident contact path with ChartWell.', PEOPLE.ehrLead, 150, 120, ['Contract addendum signed']),
-    'RS-12': done('RS-12', 'Install LTE failover routers, starting with the busiest clinics.', PEOPLE.sysadmin, 240, 230, ['Six clinics live']),
-    'RS-14': done('RS-14', 'Add an IT sign-off step to the HR leaver checklist.', PEOPLE.hr, 120, 98, ['Checklist updated']),
+    'RS-09': done(
+      'RS-09',
+      'Collect missing BAAs and start yearly vendor security questionnaires.',
+      PEOPLE.privacy,
+      200,
+      188,
+      ['BAA gap list', 'Questionnaires sent'],
+    ),
+    'RS-11': done(
+      'RS-11',
+      'Agree an availability commitment and incident contact path with ChartWell.',
+      PEOPLE.ehrLead,
+      150,
+      120,
+      ['Contract addendum signed'],
+    ),
+    'RS-12': done(
+      'RS-12',
+      'Install LTE failover routers, starting with the busiest clinics.',
+      PEOPLE.sysadmin,
+      240,
+      230,
+      ['Six clinics live'],
+    ),
+    'RS-14': done('RS-14', 'Add an IT sign-off step to the HR leaver checklist.', PEOPLE.hr, 120, 98, [
+      'Checklist updated',
+    ]),
     'RS-15': treatment('RS-15', {
       decision: 'accept',
       justification: 'Devices believed isolated by the vendor; revisit at next assessment.',
       approver: PEOPLE.coo,
     }),
-    'RS-16': done('RS-16', 'Give every IT administrator a named admin account and retire the shared one.', PEOPLE.sysadmin, 90, 64, ['Named accounts created', 'Shared account disabled']),
-    'RS-17': done('RS-17', 'Replace the storage array and the server room UPS.', PEOPLE.sysadmin, 200, 176, ['Array replaced', 'UPS replaced']),
+    'RS-16': done(
+      'RS-16',
+      'Give every IT administrator a named admin account and retire the shared one.',
+      PEOPLE.sysadmin,
+      90,
+      64,
+      ['Named accounts created', 'Shared account disabled'],
+    ),
+    'RS-17': done('RS-17', 'Replace the storage array and the server room UPS.', PEOPLE.sysadmin, 200, 176, [
+      'Array replaced',
+      'UPS replaced',
+    ]),
     'RS-18': treatment('RS-18', {
       plan: 'Run a quarterly restore test and record the time to restore.',
       owner: PEOPLE.sysadmin,
@@ -649,7 +997,14 @@ export function buildSeed(now: Date): Seed {
       status: 'not-started',
       targetLevel: 2,
     }),
-    'RS-20': done('RS-20', 'Annual training with completion tracking and monthly phishing simulations.', PEOPLE.analyst, 150, 140, ['Training platform live', 'Simulations monthly']),
+    'RS-20': done(
+      'RS-20',
+      'Annual training with completion tracking and monthly phishing simulations.',
+      PEOPLE.analyst,
+      150,
+      140,
+      ['Training platform live', 'Simulations monthly'],
+    ),
   };
 
   const current: Assessment = {
@@ -688,7 +1043,15 @@ export function buildSeed(now: Date): Seed {
         owner: PEOPLE.sysadmin,
         dueDate: d(18),
         status: 'in-progress',
-        milestones: ms([['Immutable cloud copy for the file server', true], ['Separate backup admin accounts', true], ['Immutable copy for domain and EHR exports', false], ['Ransomware restore exercise', false]], 'C02'),
+        milestones: ms(
+          [
+            ['Immutable cloud copy for the file server', true],
+            ['Separate backup admin accounts', true],
+            ['Immutable copy for domain and EHR exports', false],
+            ['Ransomware restore exercise', false],
+          ],
+          'C02',
+        ),
         targetLevel: 3,
         carriedFrom: priorId,
       }),
@@ -697,7 +1060,14 @@ export function buildSeed(now: Date): Seed {
         owner: PEOPLE.itDirector,
         dueDate: d(-12),
         status: 'in-progress',
-        milestones: ms([['Block legacy authentication', true], ['MFA for user mailboxes', true], ['MFA for shared mailboxes', false]], 'C01'),
+        milestones: ms(
+          [
+            ['Block legacy authentication', true],
+            ['MFA for user mailboxes', true],
+            ['MFA for shared mailboxes', false],
+          ],
+          'C01',
+        ),
         targetLevel: 3,
         carriedFrom: priorId,
       }),
@@ -707,7 +1077,14 @@ export function buildSeed(now: Date): Seed {
         owner: PEOPLE.cfo,
         dueDate: d(45),
         status: 'not-started',
-        milestones: ms([['Broker quote for BA incident cover', false], ['BAA amendments sent', false], ['Security reviews complete', false]], 'C09'),
+        milestones: ms(
+          [
+            ['Broker quote for BA incident cover', false],
+            ['BAA amendments sent', false],
+            ['Security reviews complete', false],
+          ],
+          'C09',
+        ),
         targetLevel: 3,
       }),
       'RS-15': treatment('RS-15', {
@@ -715,7 +1092,14 @@ export function buildSeed(now: Date): Seed {
         owner: PEOPLE.sysadmin,
         dueDate: d(75),
         status: 'not-started',
-        milestones: ms([['Map device traffic', false], ['Device VLAN at four clinics', false], ['Vendor upgrade quotes', false]], 'C15'),
+        milestones: ms(
+          [
+            ['Map device traffic', false],
+            ['Device VLAN at four clinics', false],
+            ['Vendor upgrade quotes', false],
+          ],
+          'C15',
+        ),
         targetLevel: 3,
       }),
       'RS-03': treatment('RS-03', {
@@ -732,7 +1116,14 @@ export function buildSeed(now: Date): Seed {
         owner: PEOPLE.analyst,
         dueDate: d(30),
         status: 'in-progress',
-        milestones: ms([['Policy approved by leadership', true], ['Conditional access rule in report-only mode', true], ['Enforce for all staff', false]], 'C05'),
+        milestones: ms(
+          [
+            ['Policy approved by leadership', true],
+            ['Conditional access rule in report-only mode', true],
+            ['Enforce for all staff', false],
+          ],
+          'C05',
+        ),
         targetLevel: 2,
       }),
       'RS-06': treatment('RS-06', {
@@ -741,7 +1132,14 @@ export function buildSeed(now: Date): Seed {
         dueDate: d(-5),
         status: 'blocked',
         blockedReason: 'Waiting on ChartWell to enable the access report feed (vendor ticket open).',
-        milestones: ms([['Review procedure written', true], ['Access report feed enabled', false], ['First monthly review', false]], 'C06'),
+        milestones: ms(
+          [
+            ['Review procedure written', true],
+            ['Access report feed enabled', false],
+            ['First monthly review', false],
+          ],
+          'C06',
+        ),
         targetLevel: 2,
       }),
       'RS-08': treatment('RS-08', {
@@ -756,12 +1154,20 @@ export function buildSeed(now: Date): Seed {
         owner: PEOPLE.clinicOps,
         dueDate: d(60),
         status: 'in-progress',
-        milestones: ms([['Procedure approved', true], ['Packets at all nine clinics', false], ['Drill at two clinics', false]], 'C11'),
+        milestones: ms(
+          [
+            ['Procedure approved', true],
+            ['Packets at all nine clinics', false],
+            ['Drill at two clinics', false],
+          ],
+          'C11',
+        ),
         targetLevel: 2,
       }),
       'RS-12': treatment('RS-12', {
         decision: 'accept',
-        justification: 'LTE failover is live at 6 of 9 clinics; the other 3 get it with the circuit refresh next fiscal year. Downtime procedures cover the gap.',
+        justification:
+          'LTE failover is live at 6 of 9 clinics; the other 3 get it with the circuit refresh next fiscal year. Downtime procedures cover the gap.',
         approver: PEOPLE.coo,
       }),
       'RS-13': treatment('RS-13', {
@@ -776,7 +1182,13 @@ export function buildSeed(now: Date): Seed {
         owner: PEOPLE.itDirector,
         dueDate: d(9),
         status: 'in-progress',
-        milestones: ms([['HR system connector configured', true], ['Weekly verification report', false]], 'C14'),
+        milestones: ms(
+          [
+            ['HR system connector configured', true],
+            ['Weekly verification report', false],
+          ],
+          'C14',
+        ),
         targetLevel: 2,
       }),
       'RS-18': treatment('RS-18', {

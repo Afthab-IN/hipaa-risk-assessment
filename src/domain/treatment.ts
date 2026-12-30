@@ -1,14 +1,6 @@
 import { addDays, daysBetween, isISODate } from './dates';
 import { scoreScenario, type ScoredRisk } from './risk';
-import type {
-  Assessment,
-  Decision,
-  ISODate,
-  Level,
-  RiskScenario,
-  Treatment,
-  TreatmentStatus,
-} from './types';
+import type { Assessment, Decision, ISODate, Level, RiskScenario, Treatment, TreatmentStatus } from './types';
 
 export const DECISION_NAMES: Record<Decision, string> = {
   mitigate: 'Mitigate',
@@ -98,17 +90,14 @@ export class TransitionError extends Error {}
  * done needs every milestone ticked and records the completion date, blocked needs a reason,
  * and reopening clears the completion date.
  */
-export function transition(
-  t: Treatment,
-  to: TreatmentStatus,
-  today: ISODate,
-  reason = '',
-): Treatment {
-  if (!needsWork(t)) throw new TransitionError('Only mitigate, transfer or avoid items have a status to track.');
+export function transition(t: Treatment, to: TreatmentStatus, today: ISODate, reason = ''): Treatment {
+  if (!needsWork(t))
+    throw new TransitionError('Only mitigate, transfer or avoid items have a status to track.');
   if (to === t.status && to !== 'blocked') return t;
   if (to === 'done') {
     const open = t.milestones.filter((m) => !m.done).length;
-    if (open > 0) throw new TransitionError(`Finish the ${open} open milestone${open === 1 ? '' : 's'} first.`);
+    if (open > 0)
+      throw new TransitionError(`Finish the ${open} open milestone${open === 1 ? '' : 's'} first.`);
     return { ...t, status: 'done', completedOn: today, blockedReason: '' };
   }
   if (to === 'blocked') {

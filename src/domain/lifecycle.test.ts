@@ -31,14 +31,16 @@ describe('sign-off and finalizing', () => {
     expect(() => sign(makeAssessment(), 'executive', '  ', 'COO', TODAY)).toThrow(LifecycleError);
   });
 
-  it('replaces a role\'s earlier signature', () => {
+  it("replaces a role's earlier signature", () => {
     let a = sign(makeAssessment(), 'executive', 'Ivy Chen', 'COO', TODAY);
     a = sign(a, 'executive', 'Sam Park', 'CEO', TODAY);
     expect(a.signOffs).toEqual([{ role: 'executive', name: 'Sam Park', title: 'CEO', signedOn: TODAY }]);
   });
 
   it('finalizes only with both signatures', () => {
-    expect(() => finalize(sign(makeAssessment(), 'executive', 'Ivy Chen', 'COO', TODAY), TODAY)).toThrow(LifecycleError);
+    expect(() => finalize(sign(makeAssessment(), 'executive', 'Ivy Chen', 'COO', TODAY), TODAY)).toThrow(
+      LifecycleError,
+    );
     const f = finalize(signedBoth(), TODAY);
     expect(f).toMatchObject({ status: 'final', finalizedOn: TODAY });
   });
@@ -72,10 +74,14 @@ describe('editing', () => {
 
   it('does not mutate the original', () => {
     const a = makeAssessment();
-    applyEdit(a, (d) => {
-      d.scope.assessor = 'Someone else';
-      return d;
-    }, NOW);
+    applyEdit(
+      a,
+      (d) => {
+        d.scope.assessor = 'Someone else';
+        return d;
+      },
+      NOW,
+    );
     expect(a.scope.assessor).toBe('Ana Ortiz');
   });
 });
@@ -91,7 +97,13 @@ describe('carrying forward to next year', () => {
       'RS-99': mitigation('RS-99'),
     };
     const next = startNextAssessment(prior, '2027-11-01', NOW);
-    expect(next).toMatchObject({ id: 'SRA-2027', year: 2027, status: 'draft', priorId: 'SRA-2026', signOffs: [] });
+    expect(next).toMatchObject({
+      id: 'SRA-2027',
+      year: 2027,
+      status: 'draft',
+      priorId: 'SRA-2026',
+      signOffs: [],
+    });
     expect(next.title).toBe('2027 HIPAA Security Risk Assessment');
     expect(next.scope.periodStart).toBe('2027-11-01');
     expect(next.scope.periodEnd).toBe('2027-12-31');

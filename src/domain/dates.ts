@@ -6,7 +6,9 @@ export function isISODate(s: string): boolean {
   const m = ISO.exec(s);
   if (!m) return false;
   const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
-  return d.getFullYear() === Number(m[1]) && d.getMonth() === Number(m[2]) - 1 && d.getDate() === Number(m[3]);
+  return (
+    d.getFullYear() === Number(m[1]) && d.getMonth() === Number(m[2]) - 1 && d.getDate() === Number(m[3])
+  );
 }
 
 /** Local calendar date of a Date, as YYYY-MM-DD. */

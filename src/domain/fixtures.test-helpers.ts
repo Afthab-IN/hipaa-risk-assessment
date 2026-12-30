@@ -4,7 +4,12 @@ import type { Assessment, ImpactRating, Level, Rating, RiskScenario, Treatment }
 
 export const TODAY = '2026-12-30';
 
-export const rate = (initiation: Level, adverse: Level, impact: Partial<ImpactRating>, rationale = 'Because.'): Rating => ({
+export const rate = (
+  initiation: Level,
+  adverse: Level,
+  impact: Partial<ImpactRating>,
+  rationale = 'Because.',
+): Rating => ({
   initiation,
   adverse,
   impact: { c: 0, i: 0, a: 0, ...impact },
@@ -65,7 +70,15 @@ export function makeAssessment(over: Partial<Assessment> = {}): Assessment {
         },
       ],
       flows: [
-        { id: 'F-1', from: 'Clinic', to: 'EHR', data: 'Charts', channel: 'HTTPS', encrypted: 'yes', baa: 'yes' },
+        {
+          id: 'F-1',
+          from: 'Clinic',
+          to: 'EHR',
+          data: 'Charts',
+          channel: 'HTTPS',
+          encrypted: 'yes',
+          baa: 'yes',
+        },
       ],
       notes: '',
     },
@@ -84,7 +97,11 @@ export function makeAssessment(over: Partial<Assessment> = {}): Assessment {
     ],
     scenarios: [
       scenario('RS-01', { rating: rate(5, 4, { c: 4 }) }), // likelihood 5, impact 4: High
-      scenario('RS-02', { threatEventId: 'TE-RANSOM', vulnerabilityId: 'V-BACKUP', rating: rate(1, 1, { a: 2 }) }), // Very low
+      scenario('RS-02', {
+        threatEventId: 'TE-RANSOM',
+        vulnerabilityId: 'V-BACKUP',
+        rating: rate(1, 1, { a: 2 }),
+      }), // Very low
     ],
     controls: Object.fromEntries(
       CONTROLS.map((c) => [c.id, { status: 'implemented', evidence: 'Report on file', owner: 'Ben Okoro' }]),

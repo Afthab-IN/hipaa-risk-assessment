@@ -12,7 +12,11 @@ function withPrior(): { prior: Assessment; current: Assessment } {
   const prior = makeAssessment({ id: 'SRA-2025', year: 2025, status: 'final' });
   prior.scenarios = [
     scenario('RS-01', { rating: rate(5, 5, { c: 5 }) }),
-    scenario('RS-09', { threatEventId: 'TE-STALE', vulnerabilityId: 'V-OFFBOARD', rating: rate(2, 2, { c: 2 }) }),
+    scenario('RS-09', {
+      threatEventId: 'TE-STALE',
+      vulnerabilityId: 'V-OFFBOARD',
+      rating: rate(2, 2, { c: 2 }),
+    }),
   ];
   return { prior, current };
 }
@@ -66,10 +70,16 @@ describe('executive summary', () => {
 
   it('mentions undecided risks and unrated scenarios', () => {
     const a = makeAssessment({ treatments: {} });
-    a.scenarios.push(scenario('RS-03', { threatEventId: 'TE-SNOOP', vulnerabilityId: 'V-RBAC', rating: null }));
+    a.scenarios.push(
+      scenario('RS-03', { threatEventId: 'TE-SNOOP', vulnerabilityId: 'V-RBAC', rating: null }),
+    );
     const [, levels, treat] = buildReport(a, null, TODAY).summary.paragraphs;
-    expect(levels).toBe('Of 2 rated risk scenarios, 0 are Very high, 1 High, 0 Moderate, 0 Low and 1 Very low. 1 scenario is not rated yet.');
-    expect(treat).toBe('1 risk at or above Moderate needs a treatment decision. 1 still has no decision. No treatment item is past due.');
+    expect(levels).toBe(
+      'Of 2 rated risk scenarios, 0 are Very high, 1 High, 0 Moderate, 0 Low and 1 Very low. 1 scenario is not rated yet.',
+    );
+    expect(treat).toBe(
+      '1 risk at or above Moderate needs a treatment decision. 1 still has no decision. No treatment item is past due.',
+    );
   });
 });
 
@@ -103,9 +113,19 @@ describe('findings, heat map and plan', () => {
 
   it('shows accepted risks with the justification and approver in place of action and owner', () => {
     const a = makeAssessment();
-    a.treatments['RS-01'] = mitigation('RS-01', { decision: 'accept', justification: 'Cost exceeds benefit', approver: 'Ivy Chen' });
+    a.treatments['RS-01'] = mitigation('RS-01', {
+      decision: 'accept',
+      justification: 'Cost exceeds benefit',
+      approver: 'Ivy Chen',
+    });
     const row = buildReport(a, null, TODAY).treatment.rows[0]!;
-    expect(row).toMatchObject({ action: 'Cost exceeds benefit', owner: 'Ivy Chen', dueDate: '', status: null, timing: null });
+    expect(row).toMatchObject({
+      action: 'Cost exceeds benefit',
+      owner: 'Ivy Chen',
+      dueDate: '',
+      status: null,
+      timing: null,
+    });
   });
 });
 

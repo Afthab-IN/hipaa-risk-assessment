@@ -29,6 +29,8 @@ export default defineConfig({
   build: {
     target: 'es2022',
     sourcemap: false,
+    // Never inline assets as data: URIs; the CSP allows fonts and images from 'self' only.
+    assetsInlineLimit: 0,
     rollupOptions: {
       output: {
         manualChunks(id: string) {

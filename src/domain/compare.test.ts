@@ -6,16 +6,32 @@ function pair() {
   const prior = makeAssessment({ id: 'SRA-2025', year: 2025, status: 'final' });
   prior.scenarios = [
     scenario('RS-01', { rating: rate(5, 5, { c: 4 }) }), // L5 I4: High, 20
-    scenario('RS-02', { threatEventId: 'TE-RANSOM', vulnerabilityId: 'V-BACKUP', rating: rate(4, 4, { a: 5 }) }), // VH 20
+    scenario('RS-02', {
+      threatEventId: 'TE-RANSOM',
+      vulnerabilityId: 'V-BACKUP',
+      rating: rate(4, 4, { a: 5 }),
+    }), // VH 20
     scenario('RS-03', { threatEventId: 'TE-SNOOP', vulnerabilityId: 'V-RBAC', rating: rate(3, 3, { c: 3 }) }), // M 9
-    scenario('RS-09', { threatEventId: 'TE-STALE', vulnerabilityId: 'V-OFFBOARD', rating: rate(2, 2, { c: 2 }) }),
+    scenario('RS-09', {
+      threatEventId: 'TE-STALE',
+      vulnerabilityId: 'V-OFFBOARD',
+      rating: rate(2, 2, { c: 2 }),
+    }),
   ];
   const current = makeAssessment({ priorId: 'SRA-2025' });
   current.scenarios = [
     scenario('RS-01', { rating: rate(5, 3, { c: 4 }) }), // L4 I4: High, 16 -> same level, lower score
-    scenario('RS-02', { threatEventId: 'TE-RANSOM', vulnerabilityId: 'V-BACKUP', rating: rate(3, 3, { a: 5 }) }), // L3 I5: High
+    scenario('RS-02', {
+      threatEventId: 'TE-RANSOM',
+      vulnerabilityId: 'V-BACKUP',
+      rating: rate(3, 3, { a: 5 }),
+    }), // L3 I5: High
     scenario('RS-03', { threatEventId: 'TE-SNOOP', vulnerabilityId: 'V-RBAC', rating: rate(4, 4, { c: 3 }) }), // L4 I3: M 12
-    scenario('RS-10', { threatEventId: 'TE-SHARING', vulnerabilityId: 'V-SHARING', rating: rate(4, 3, { c: 3 }) }),
+    scenario('RS-10', {
+      threatEventId: 'TE-SHARING',
+      vulnerabilityId: 'V-SHARING',
+      rating: rate(4, 3, { c: 3 }),
+    }),
     scenario('RS-11', { threatEventId: 'TE-MEDDEV', vulnerabilityId: 'V-LEGACY-OS', rating: null }),
   ];
   return { prior, current };

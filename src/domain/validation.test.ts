@@ -26,7 +26,15 @@ const warnings = (r: { issues: { severity: string; message: string }[] }) =>
 describe('the fixture', () => {
   it('is complete up to sign-off', () => {
     const all = validateAll(makeAssessment());
-    for (const step of ['scope', 'assets', 'threats', 'controls', 'rating', 'determination', 'treatment'] as const) {
+    for (const step of [
+      'scope',
+      'assets',
+      'threats',
+      'controls',
+      'rating',
+      'determination',
+      'treatment',
+    ] as const) {
       expect(errors(all[step]), step).toEqual([]);
     }
     expect(all.report.complete).toBe(false);
@@ -63,8 +71,24 @@ describe('scope', () => {
     const a = makeAssessment();
     a.scope.systems[0]!.owner = '';
     a.scope.systems[0]!.ephi = [];
-    a.scope.flows.push({ id: 'F-2', from: 'Front desk', to: 'Specialist', data: 'Referral', channel: 'Fax', encrypted: 'no', baa: 'no' });
-    a.scope.flows.push({ id: 'F-3', from: 'A', to: 'B', data: 'X', channel: '', encrypted: 'unknown', baa: 'n/a' });
+    a.scope.flows.push({
+      id: 'F-2',
+      from: 'Front desk',
+      to: 'Specialist',
+      data: 'Referral',
+      channel: 'Fax',
+      encrypted: 'no',
+      baa: 'no',
+    });
+    a.scope.flows.push({
+      id: 'F-3',
+      from: 'A',
+      to: 'B',
+      data: 'X',
+      channel: '',
+      encrypted: 'unknown',
+      baa: 'n/a',
+    });
     const r = validateScope(a);
     expect(errors(r)).toEqual([
       'EHR has no owner.',
@@ -94,7 +118,14 @@ describe('assets', () => {
 
   it('flags assets tied to removed systems and warns about locations outside scope', () => {
     const a = makeAssessment();
-    a.assets.push({ ...a.assets[0]!, id: 'A-2', name: 'Old app', systemId: 'S-9', locations: ['CLT'], records: 0 });
+    a.assets.push({
+      ...a.assets[0]!,
+      id: 'A-2',
+      name: 'Old app',
+      systemId: 'S-9',
+      locations: ['CLT'],
+      records: 0,
+    });
     const r = validateAssets(a);
     expect(errors(r)).toEqual(['Old app points to a system that is no longer in scope.']);
     expect(warnings(r)).toEqual([
@@ -108,8 +139,12 @@ describe('threats and vulnerabilities', () => {
   it('needs complete pairs, no duplicates and no removed assets', () => {
     const a = makeAssessment();
     a.scenarios.push(scenario('RS-03')); // same pair as RS-01
-    a.scenarios.push(scenario('RS-04', { threatEventId: 'TE-SNOOP', vulnerabilityId: 'V-NOPE', assetIds: ['A-9'] }));
-    a.scenarios.push(scenario('RS-05', { threatEventId: 'TE-DEVICE', vulnerabilityId: 'V-FDE', assetIds: [] }));
+    a.scenarios.push(
+      scenario('RS-04', { threatEventId: 'TE-SNOOP', vulnerabilityId: 'V-NOPE', assetIds: ['A-9'] }),
+    );
+    a.scenarios.push(
+      scenario('RS-05', { threatEventId: 'TE-DEVICE', vulnerabilityId: 'V-FDE', assetIds: [] }),
+    );
     expect(errors(validateThreats(a))).toEqual([
       'Phishing leads to a compromised mailbox pairs the same threat and vulnerability twice. Merge them.',
       'Records viewed without a job need: pick the vulnerability.',
@@ -121,7 +156,9 @@ describe('threats and vulnerabilities', () => {
   it('warns when a high-criticality ePHI asset has no scenario', () => {
     const a = makeAssessment();
     a.assets.push({ ...a.assets[0]!, id: 'A-2', name: 'Portal' });
-    expect(warnings(validateThreats(a))).toEqual(['Portal is a high-criticality ePHI asset with no risk scenario.']);
+    expect(warnings(validateThreats(a))).toEqual([
+      'Portal is a high-criticality ePHI asset with no risk scenario.',
+    ]);
   });
 });
 
@@ -156,7 +193,11 @@ describe('current controls', () => {
     a.controls['CTL-MDM'] = { status: 'planned', evidence: '', owner: '' };
     const cov = specCoverage(a).find((c) => c.specId === 'ENCREST')!;
     expect(cov).toEqual({ specId: 'ENCREST', controls: ['CTL-FDE', 'CTL-MDM'], state: 'partial' });
-    expect(errors(validateControls(a)).some((m) => m.startsWith('164.312(a)(2)(iv) Encryption and decryption is addressable'))).toBe(true);
+    expect(
+      errors(validateControls(a)).some((m) =>
+        m.startsWith('164.312(a)(2)(iv) Encryption and decryption is addressable'),
+      ),
+    ).toBe(true);
     a.addressable.ENCREST = 'Reasonable; rollout under way.';
     expect(errors(validateControls(a))).toEqual([]);
   });
@@ -185,7 +226,9 @@ describe('likelihood and impact', () => {
     const a = makeAssessment();
     a.scenarios[0]!.rating = rate(5, 4, { c: 4 }, '  ');
     a.scenarios[1]!.rating = null;
-    a.scenarios.push(scenario('RS-03', { threatEventId: 'TE-SNOOP', vulnerabilityId: 'V-RBAC', rating: rate(2, 2, {}) }));
+    a.scenarios.push(
+      scenario('RS-03', { threatEventId: 'TE-SNOOP', vulnerabilityId: 'V-RBAC', rating: rate(2, 2, {}) }),
+    );
     expect(errors(validateRating(a))).toEqual([
       'Phishing leads to a compromised mailbox is High: write down why, so the rating can be defended.',
       'Ransomware encrypts servers and workstations: rate likelihood and impact.',
@@ -222,7 +265,9 @@ describe('treatment plan', () => {
   });
 
   it('needs plan, owner and due date to mitigate', () => {
-    const a = makeAssessment({ treatments: { 'RS-01': mitigation('RS-01', { plan: '', owner: '', dueDate: '2026-13-01' }) } });
+    const a = makeAssessment({
+      treatments: { 'RS-01': mitigation('RS-01', { plan: '', owner: '', dueDate: '2026-13-01' }) },
+    });
     expect(errors(validateTreatment(a))).toEqual([
       'Phishing leads to a compromised mailbox: describe the planned action.',
       'Phishing leads to a compromised mailbox: assign an owner.',
@@ -236,7 +281,11 @@ describe('treatment plan', () => {
     });
     expect(errors(validateTreatment(a))).toHaveLength(2);
     a.scenarios[0]!.rating = rate(5, 5, { c: 5 }, 'Worst case');
-    a.treatments['RS-01'] = mitigation('RS-01', { decision: 'accept', justification: 'Cost', approver: 'COO' });
+    a.treatments['RS-01'] = mitigation('RS-01', {
+      decision: 'accept',
+      justification: 'Cost',
+      approver: 'COO',
+    });
     expect(errors(validateTreatment(a))).toEqual([
       'Phishing leads to a compromised mailbox: Very high risks cannot be accepted under Cedarline policy.',
     ]);
@@ -248,7 +297,9 @@ describe('treatment plan', () => {
     });
     const r = validateTreatment(a);
     expect(errors(r)).toEqual(['Phishing leads to a compromised mailbox: say what is blocking it.']);
-    expect(warnings(r)).toEqual(['Phishing leads to a compromised mailbox: the target level is not lower than the current High.']);
+    expect(warnings(r)).toEqual([
+      'Phishing leads to a compromised mailbox: the target level is not lower than the current High.',
+    ]);
   });
 });
 
@@ -282,7 +333,9 @@ describe('report and progress', () => {
     const a = signed(makeAssessment());
     a.signOffs[1]!.signedOn = 'yesterday';
     const earlier = Object.values(validateAll(a)).slice(0, 7);
-    expect(errors(validateReport(a, earlier))).toEqual(['Executive sponsor: the signature date is not valid.']);
+    expect(errors(validateReport(a, earlier))).toEqual([
+      'Executive sponsor: the signature date is not valid.',
+    ]);
   });
 
   it('never reports 100% while anything is incomplete', () => {

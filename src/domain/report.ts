@@ -20,7 +20,14 @@ import {
   scoreScenario,
   type ScoredRisk,
 } from './risk';
-import { DECISION_NAMES, planSummary, requiringTreatment, timing, type PlanSummary, type Timing } from './treatment';
+import {
+  DECISION_NAMES,
+  planSummary,
+  requiringTreatment,
+  timing,
+  type PlanSummary,
+  type Timing,
+} from './treatment';
 import type { Assessment, Decision, ISODate, Issue, Level, TreatmentStatus } from './types';
 import { SIGN_ROLES, specCoverage, validateAll } from './validation';
 
@@ -106,7 +113,14 @@ export interface Report {
   summary: { paragraphs: string[]; figures: { label: string; value: string }[]; topRisks: FindingRow[] };
   scope: {
     locations: string[];
-    systems: { name: string; purpose: string; ephi: string; hosting: string; owner: string; vendor: string }[];
+    systems: {
+      name: string;
+      purpose: string;
+      ephi: string;
+      hosting: string;
+      owner: string;
+      vendor: string;
+    }[];
     flows: { from: string; to: string; data: string; channel: string; encrypted: string; baa: string }[];
     notes: string;
   };
@@ -376,7 +390,12 @@ export function buildReport(a: Assessment, prior: Assessment | null, today: ISOD
       statement: `We have reviewed this security risk assessment and its risk treatment plan. Risks marked as accepted in the plan are accepted on behalf of ${a.scope.organization}. The assessment will be reviewed again within twelve months, or sooner after a significant change to the environment.`,
       signatures: SIGN_ROLES.map(({ role, label }) => {
         const s = a.signOffs.find((x) => x.role === role);
-        return { label, name: s?.name ?? '', title: s?.title ?? '', signedOn: s ? formatDate(s.signedOn) : '' };
+        return {
+          label,
+          name: s?.name ?? '',
+          title: s?.title ?? '',
+          signedOn: s ? formatDate(s.signedOn) : '',
+        };
       }),
     },
     openIssues: final

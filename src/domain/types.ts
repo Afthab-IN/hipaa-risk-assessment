@@ -184,7 +184,12 @@ export type Decision = 'mitigate' | 'accept' | 'transfer' | 'avoid';
 export const DECISIONS: readonly Decision[] = ['mitigate', 'transfer', 'avoid', 'accept'];
 
 export type TreatmentStatus = 'not-started' | 'in-progress' | 'blocked' | 'done';
-export const TREATMENT_STATUSES: readonly TreatmentStatus[] = ['not-started', 'in-progress', 'blocked', 'done'];
+export const TREATMENT_STATUSES: readonly TreatmentStatus[] = [
+  'not-started',
+  'in-progress',
+  'blocked',
+  'done',
+];
 
 export interface Milestone {
   id: string;

@@ -339,9 +339,27 @@ export const VULNERABILITIES: readonly Vulnerability[] = [
 
 /** HIPAA Security Rule standards and implementation specifications referenced by the control library. */
 export const HIPAA_SPECS: readonly HipaaSpec[] = [
-  { id: 'RA', cite: '164.308(a)(1)(ii)(A)', name: 'Risk analysis', safeguard: 'administrative', kind: 'required' },
-  { id: 'RM', cite: '164.308(a)(1)(ii)(B)', name: 'Risk management', safeguard: 'administrative', kind: 'required' },
-  { id: 'SP', cite: '164.308(a)(1)(ii)(C)', name: 'Sanction policy', safeguard: 'administrative', kind: 'required' },
+  {
+    id: 'RA',
+    cite: '164.308(a)(1)(ii)(A)',
+    name: 'Risk analysis',
+    safeguard: 'administrative',
+    kind: 'required',
+  },
+  {
+    id: 'RM',
+    cite: '164.308(a)(1)(ii)(B)',
+    name: 'Risk management',
+    safeguard: 'administrative',
+    kind: 'required',
+  },
+  {
+    id: 'SP',
+    cite: '164.308(a)(1)(ii)(C)',
+    name: 'Sanction policy',
+    safeguard: 'administrative',
+    kind: 'required',
+  },
   {
     id: 'ISAR',
     cite: '164.308(a)(1)(ii)(D)',
@@ -405,7 +423,13 @@ export const HIPAA_SPECS: readonly HipaaSpec[] = [
     safeguard: 'administrative',
     kind: 'required',
   },
-  { id: 'BACKUP', cite: '164.308(a)(7)(ii)(A)', name: 'Data backup plan', safeguard: 'administrative', kind: 'required' },
+  {
+    id: 'BACKUP',
+    cite: '164.308(a)(7)(ii)(A)',
+    name: 'Data backup plan',
+    safeguard: 'administrative',
+    kind: 'required',
+  },
   {
     id: 'DR',
     cite: '164.308(a)(7)(ii)(B)',
@@ -471,7 +495,13 @@ export const HIPAA_SPECS: readonly HipaaSpec[] = [
     safeguard: 'technical',
     kind: 'required',
   },
-  { id: 'LOGOFF', cite: '164.312(a)(2)(iii)', name: 'Automatic logoff', safeguard: 'technical', kind: 'addressable' },
+  {
+    id: 'LOGOFF',
+    cite: '164.312(a)(2)(iii)',
+    name: 'Automatic logoff',
+    safeguard: 'technical',
+    kind: 'addressable',
+  },
   {
     id: 'ENCREST',
     cite: '164.312(a)(2)(iv)',
@@ -575,7 +605,8 @@ export const CONTROLS: readonly ControlDef[] = [
     id: 'CTL-PAM',
     name: 'Named admin accounts and password vault',
     safeguard: 'technical',
-    description: 'Every administrator and vendor engineer has a named account; shared secrets live in a vault.',
+    description:
+      'Every administrator and vendor engineer has a named account; shared secrets live in a vault.',
     specs: ['UNIQUE', 'PWD'],
   },
   {
@@ -589,7 +620,8 @@ export const CONTROLS: readonly ControlDef[] = [
     id: 'CTL-BACKUP',
     name: 'Nightly backups with an immutable copy',
     safeguard: 'technical',
-    description: 'Nightly backups of servers and the file share, with a copy that cannot be altered for 30 days.',
+    description:
+      'Nightly backups of servers and the file share, with a copy that cannot be altered for 30 days.',
     specs: ['BACKUP', 'INTEG'],
   },
   {

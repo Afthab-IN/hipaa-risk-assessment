@@ -26,7 +26,11 @@ export function startNextAssessment(prior: Assessment, today: ISODate, nowIso: s
   for (const [id, t] of Object.entries(prior.treatments)) {
     if (!needsWork(t) || t.status === 'done') continue;
     if (!prior.scenarios.some((s) => s.id === id)) continue;
-    treatments[id] = { ...t, carriedFrom: t.carriedFrom || prior.id, milestones: t.milestones.map((m) => ({ ...m })) };
+    treatments[id] = {
+      ...t,
+      carriedFrom: t.carriedFrom || prior.id,
+      milestones: t.milestones.map((m) => ({ ...m })),
+    };
   }
   return {
     ...structuredClone(prior),
@@ -48,12 +52,15 @@ export function startNextAssessment(prior: Assessment, today: ISODate, nowIso: s
 
 /** Records a signature. Signing is only possible once every step before the report is complete. */
 export function sign(a: Assessment, role: SignRole, name: string, title: string, today: ISODate): Assessment {
-  if (a.status === 'final') throw new LifecycleError('This assessment is final. Reopen it to change signatures.');
-  if (!name.trim()) throw new LifecycleError('Type the signer\'s full name.');
+  if (a.status === 'final')
+    throw new LifecycleError('This assessment is final. Reopen it to change signatures.');
+  if (!name.trim()) throw new LifecycleError("Type the signer's full name.");
   const results = validateAll(a);
   const open = STEPS.filter((s) => s !== 'report' && !results[s].complete);
   if (open.length) {
-    throw new LifecycleError(`Finish these steps before sign-off: ${open.map((s) => STEP_NAMES[s]).join(', ')}.`);
+    throw new LifecycleError(
+      `Finish these steps before sign-off: ${open.map((s) => STEP_NAMES[s]).join(', ')}.`,
+    );
   }
   const signOffs = a.signOffs.filter((s) => s.role !== role);
   signOffs.push({ role, name: name.trim(), title: title.trim(), signedOn: today });
@@ -63,7 +70,9 @@ export function sign(a: Assessment, role: SignRole, name: string, title: string,
 export function finalize(a: Assessment, today: ISODate): Assessment {
   if (a.status === 'final') return a;
   if (!canFinalize(validateAll(a))) {
-    throw new LifecycleError('Every step must be complete and both signatures recorded before the report is final.');
+    throw new LifecycleError(
+      'Every step must be complete and both signatures recorded before the report is final.',
+    );
   }
   return { ...a, status: 'final', finalizedOn: today };
 }
@@ -77,8 +86,13 @@ export function reopen(a: Assessment): Assessment {
  * Applies an edit to a draft. Final assessments are read-only. Any change to the content of a signed
  * draft removes its signatures, because the signers approved the earlier version.
  */
-export function applyEdit(a: Assessment, edit: (draft: Assessment) => Assessment, nowIso: string): Assessment {
-  if (a.status === 'final') throw new LifecycleError('This assessment is final and read-only. Reopen it to edit.');
+export function applyEdit(
+  a: Assessment,
+  edit: (draft: Assessment) => Assessment,
+  nowIso: string,
+): Assessment {
+  if (a.status === 'final')
+    throw new LifecycleError('This assessment is final and read-only. Reopen it to edit.');
   const next = edit(structuredClone(a));
   const strip = (x: Assessment) => JSON.stringify({ ...x, signOffs: [], currentStep: '', updatedAt: '' });
   const changed = strip(next) !== strip(a);
@@ -129,7 +143,20 @@ export function riskRegisterCsv(a: Assessment): string {
 
 export function treatmentPlanCsv(a: Assessment, today: ISODate): string {
   return toCsv(
-    ['ID', 'Threat event', 'Vulnerability', 'Risk level', 'Decision', 'Action or justification', 'Owner or approver', 'Due', 'Status', 'Days overdue', 'Target level', 'Carried from'],
+    [
+      'ID',
+      'Threat event',
+      'Vulnerability',
+      'Risk level',
+      'Decision',
+      'Action or justification',
+      'Owner or approver',
+      'Due',
+      'Status',
+      'Days overdue',
+      'Target level',
+      'Carried from',
+    ],
     requiringTreatment(a).map(({ scenario: s, scored, treatment: t }) => {
       const tm = t && needsWork(t) ? timing(t, today) : null;
       return [
@@ -149,4 +176,3 @@ export function treatmentPlanCsv(a: Assessment, today: ISODate): string {
     }),
   );
 }
-
