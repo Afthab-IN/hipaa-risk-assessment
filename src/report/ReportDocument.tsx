@@ -93,31 +93,33 @@ export function ReportDocument({ report: r }: { report: Report }) {
         {r.summary.topRisks.length > 0 && (
           <>
             <h3>Highest risks</h3>
-            <table className="tbl">
-              <thead>
-                <tr>
-                  <th>ID</th>
-                  <th>Risk</th>
-                  <th>Level</th>
-                  <th>Decision</th>
-                </tr>
-              </thead>
-              <tbody>
-                {r.summary.topRisks.map((f) => (
-                  <tr key={f.id}>
-                    <td className="id">{f.id}</td>
-                    <td>
-                      {f.event}
-                      <span className="sub">{f.vulnerability}</span>
-                    </td>
-                    <td>
-                      <LevelFlag level={f.scored.level} />
-                    </td>
-                    <td>{f.decision ? DECISION_NAMES[f.decision] : 'Not decided'}</td>
+            <div className="tbl-wrap">
+              <table className="tbl">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Risk</th>
+                    <th>Level</th>
+                    <th>Decision</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {r.summary.topRisks.map((f) => (
+                    <tr key={f.id}>
+                      <td className="id">{f.id}</td>
+                      <td>
+                        {f.event}
+                        <span className="sub">{f.vulnerability}</span>
+                      </td>
+                      <td>
+                        <LevelFlag level={f.scored.level} />
+                      </td>
+                      <td>{f.decision ? DECISION_NAMES[f.decision] : 'Not decided'}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </>
         )}
       </Section>
@@ -293,7 +295,7 @@ export function ReportDocument({ report: r }: { report: Report }) {
                   </td>
                   <td className="small">{f.controls.join('; ') || 'None'}</td>
                   <td className="num">{f.scored.likelihood}</td>
-                  <td className="num">
+                  <td className="num nowrap">
                     {f.scored.impact} <span className="small muted">{f.cia}</span>
                   </td>
                   <td>
